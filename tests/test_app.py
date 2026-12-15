@@ -144,4 +144,10 @@ class AppTests(unittest.TestCase):
  def test_never_used_it_is_not_parsed_as_used(self):
   nt,_,_=self.normalized('I never used it. Returning this please.')
   self.assertTrue(nt['unused'])
+ def test_normal_use_split_sole_is_a_defect(self):
+  nt,no,_=self.normalized('The sole of my shoes split along the side after normal hiking.')
+  self.assertTrue(nt['defective']);self.assertEqual(plan(nt,no,'2026-12-14')['action'],'replacement')
+ def test_arrival_damage_is_a_defect(self):
+  nt,no,_=self.normalized('The stakes arrived bent and unusable.')
+  self.assertTrue(nt['defective']);self.assertTrue(nt['merchant_error']);self.assertEqual(plan(nt,no,'2026-12-14')['action'],'replacement')
 if __name__=='__main__':unittest.main()

@@ -96,7 +96,7 @@ class RefundDesk:
   missing=positive(t,r'\b(?:missing|without|lost)\b[^.!?;]{0,45}\b(?:parts?|lids?|straps?|pieces?|accessor\w*|pegs?|poles?|cases?|chargers?|(?:rain )?covers?)\b')
   inferred={
    'missing_parts':missing,
-   'defective':positive(t,r'\b(?:defect\w*|broken|crack\w*|leak\w*|faulty|damaged|stopped working|does not work|doesn.t work)\b'),
+   'defective':positive(t,r'\b(?:defect\w*|broken|crack\w*|leak\w*|faulty|damaged|bent|dented|crushed|stopped working|does not work|doesn.t work)\b|\b(?:sole|seam|zipper)\b[^.!?;]{0,45}\b(?:split|separated|came apart|detached)\b'),
    'unused':True if positive(t,r'\b(?:unused|unworn|unopened|tags? (?:(?:are|is) )?(?:still )?on|never (?:used|worn|opened)|new in (?:the )?box)\b') else None,
    'replacement_declined':bool(re.search(r"(?:decline|don.t want|do not want|no|not).{0,18}replacement",t)),
    'injury':positive(t,r'\b(?:burned|burnt|injured|injury|hurt|cut my|hospital\w*)\b'),

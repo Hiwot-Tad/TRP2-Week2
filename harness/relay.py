@@ -124,6 +124,17 @@ class Relay:
   product=products[0];result=self.app(run_id,product['product_id']).handle({'kind':event_type,'payload':payload,'virtual_now':payload.get('virtual_now')},product['version'])
   if result.get('status')=='deferred':raise ValueError('webhook_pending')
   self.store.first('webhook_events',key,result);self.log('webhook',{'run_id':run_id,'event_type':event_type,'event_id':event_id,'payload':payload,'result':result});return {}
+ def send_reply(self,client,mid,output):
+  # A failed response transport is not a failed business operation. Resend the
+  # identical saved result; never replace it with a processing_failed answer.
+  for attempt in range(3):
+   try:
+    result=unwrap(client.call('endpoint_reply',{'message_id':mid,'output':output}))
+    self.log('reply',{'message_id':mid,'result':result});return True
+   except Exception as exc:
+    self.log('reply_retry',{'message_id':mid,'attempt':attempt,'error_type':type(exc).__name__})
+    if attempt<2:time.sleep(0.5*(attempt+1))
+  self.log('reply_unconfirmed',{'message_id':mid});return False
  def handle(self,item):
   mid=item['message_id'];client=self.reply_clients.get()
   try:
@@ -136,7 +147,7 @@ class Relay:
     elif kind=='webhook':cache=self.webhook(item)
     else:raise ValueError('unsupported_kind')
     cache=self.store.first('messages',mid,cache)
-   result=unwrap(client.call('endpoint_reply',{'message_id':mid,'output':cache}));self.log('reply',{'message_id':mid,'result':result})
+   self.send_reply(client,mid,cache)
   except Exception as exc:
    self.log('error',{'message_id':mid,'error_type':type(exc).__name__,'message':str(exc)[:200] if isinstance(exc,ValueError) else 'Scoped-token details omitted.'})
    try:client.call('endpoint_reply',{'message_id':mid,'error':{'code':'processing_failed','message':'Processing failed; safe retry uses the same action keys.'}})
