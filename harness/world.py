@@ -1,0 +1,45 @@
+"""Scoped practice/live service access with retry-safe side effects."""
+import json,time,threading
+from datetime import datetime,timezone
+from pathlib import Path
+from harness.mcp_client import MCP,unwrap
+from harness.store import fingerprint
+ROOT=Path(__file__).resolve().parents[1]
+class ServiceError(Exception):
+ def __init__(self,code):super().__init__(str(code));self.code=str(code)
+class World:
+ def __init__(self,world,run_id,store,practice=False):
+  self.world=world;self.run_id=run_id;self.store=store;self.practice=practice;self.local=threading.local();self.lock=threading.RLock()
+ def client(self):
+  if not hasattr(self.local,'client'):
+   self.local.client=MCP(self.world['mcp_url'],self.world['factory_token' if self.practice else 'app_token'],timeout=18);self.local.client.initialize()
+  return self.local.client
+ def call(self,name,args):
+  mutation='idempotency_key' in args
+  key=self.run_id+':'+('practice:' if self.practice else 'live:')+str(args.get('idempotency_key'))
+  if mutation:
+   old=self.store.get('actions',key)
+   if old is not None:return old
+  for attempt in range(7):
+   start=time.monotonic()
+   try:
+    raw=unwrap(self.client().call(name,args));data=raw.get('data',raw) if isinstance(raw,dict) else raw
+    if isinstance(raw,dict) and raw.get('ok') is False:raise ServiceError((raw.get('error') or {}).get('code','world_error'))
+    if isinstance(data,dict) and data.get('status')=='error':
+     error=data.get('response',{}).get('error','service_error');raise ServiceError(error)
+    result=data.get('response',data) if isinstance(data,dict) else data
+    if isinstance(result,dict) and result.get('error'):raise ServiceError(result['error'])
+    self.audit(name,args,result,attempt,start,None)
+    if mutation:self.store.first('actions',key,result)
+    return result
+   except Exception as exc:
+    code=exc.code if isinstance(exc,ServiceError) else type(exc).__name__
+    self.audit(name,args,None,attempt,start,code)
+    transient=any(v in str(code).lower() for v in ['unavailable','timeout','connection','503','reset','temporar'])
+    if not transient or attempt==6:raise
+    time.sleep(min(0.5*2**attempt,4))
+ def audit(self,name,args,result,attempt,start,error):
+  path=ROOT/'evidence'/('practice-services.jsonl' if self.practice else 'live-services.jsonl')
+  record={'at':datetime.now(timezone.utc).isoformat(),'run_id':self.run_id,'tool':name,'arguments':args,'response':result,'attempt':attempt,'elapsed_ms':round((time.monotonic()-start)*1000),'error':error}
+  with self.lock,path.open('a',encoding='utf-8') as f:f.write(json.dumps(record)+'\n')
+ def key(self,*parts):return 'ht-'+fingerprint([self.run_id,*parts])[:48]

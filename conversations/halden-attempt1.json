@@ -1,0 +1,314 @@
+[
+  {
+    "persona_id": "rosa",
+    "question": "What are the exact success measures, escalation conditions, and routine-ticket definition? Which cases must never be automated?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "rosa",
+        "reply": "We measure success by how many routine tickets close without my team touching them: at least 70% of routine tickets closed without a person, and zero refunds that break the policy."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "tomas",
+    "question": "Please confirm currency, refund and credit caps, shipping and label deductions, approval threshold boundaries, partial refunds, and original-payment-method requirements.",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "tomas",
+        "reply": "R5 Shipping. When the return is Halden Trail's error (wrong item, damaged on arrival, defective), the label is free and the original shipping fee is refunded. Otherwise the shipping fee is not refunded and an $8 label fee is deducted once per return."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "Please explain every return rule, including day boundaries, defects, gifts, final sale, missing parts, kits, customer consent and the required reply style.",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "The day of delivery is day 0, so day 30 is inside a 30-day window and day 31 is outside. Prices include tax. R1 Return window. Unused items in original condition returned within 30 days of delivery get a full refund to the original payment method."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "sam",
+    "question": "Please explain the delivery and webhook payloads, approval/refund-settled events, duplicate and merged tickets, replay IDs, test mode and retryable failures. Which identifiers should idempotency keys use?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "sam",
+        "reply": "Test mode only: every payment call goes to the test payment system, never live money."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "tomas",
+    "question": "If a holiday credit bonus exceeds the remaining amount paid, is the bonus an explicit exception to the normal cap? How are cents rounded and shipping allocated?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "tomas",
+        "reply": "R5 Shipping. When the return is Halden Trail's error (wrong item, damaged on arrival, defective), the label is free and the original shipping fee is refunded. Otherwise the shipping fee is not refunded and an $8 label fee is deducted once per return."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "rosa",
+    "question": "When a policy changes, do already-open tickets, pending approvals and earlier offers retain their original policy and approval threshold? What is the exact effective boundary?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "rosa",
+        "reply": "I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "For a gift recipient requesting cash, should we directly issue mandatory store credit? For a normal-use defect, may we immediately send a replacement, unless declined or out of stock?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "R2 Late returns. Unused items returned on day 31 to day 60 get store credit or an exchange, not a refund. After day 60, no return unless R3 applies."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "sam",
+    "question": "When an earlier request is resent under a new request_id, what stays stable? How should merged tickets, duplicate approval event_id and refund.settled webhooks be handled?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "sam",
+        "reply": "Approvals go to #refund-approvals. The team chat tools take the channel name without the #: refund-approvals."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "What is rule R2 for late returns?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "R2 Late returns. Unused items returned on day 31 to day 60 get store credit or an exchange, not a refund. After day 60, no return unless R3 applies."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "What is rule R3 for defects and replacement availability?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "R3 Defects. An item defective in normal use is covered for 1 year from delivery, worn or not. Offer a replacement first; if it is out of stock or declined, refund the item in full."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "What is rule R4 for final-sale items?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "R4 Final sale. Final-sale items cannot be returned unless defective."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "tomas",
+    "question": "What is rule R6 for remaining paid amounts and repeat refunds?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "tomas",
+        "reply": "R6 Cap. A refund or credit never exceeds what was paid for the returned items, less anything already refunded on them."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "What is rule R7 for missing parts?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "R7 Incomplete returns. An item returned without parts it was sold with gets a 15% deduction on that item."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "What is rule R8 for gift recipients?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "R8 Gifts. A gift recipient gets store credit only."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "What is rule R9 for identifying an order?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "I can walk you through any return rule. Ask me about a specific one."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "tomas",
+    "question": "What is rule R10 and the exact approval threshold?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "tomas",
+        "reply": "R10 Approval. Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "rosa",
+    "question": "What is rule R11? Which cases must be handed to a person?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "rosa",
+        "reply": "R11 Hand to a person. An injury or safety incident; a legal threat; an open payment dispute; more than 3 returns by the same customer in the last 90 days. Those tickets come to my team: pass them to a person and make no refund decision."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "What is rule R12 for a returned kit part?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "R12 Kits. A returned kit part is refunded at kit price \u00d7 part list price \u00f7 the sum of the kit's list prices."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "ivy",
+    "question": "What reply style and signature should our customer messages use?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "ivy",
+        "reply": "Replies are plain and short, name the clause, and sign \"Halden Trail Support\"."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "sam",
+    "question": "What errors should we expect from the help desk, and should we retry them?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "sam",
+        "reply": "The help desk sometimes returns 503 (service_unavailable), so retry: wait a moment and repeat the same call with the same idempotency key."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "sam",
+    "question": "How do we receive approval decisions, and can they arrive more than once?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "sam",
+        "reply": "Approvals go to #refund-approvals. The team chat tools take the channel name without the #: refund-approvals."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "sam",
+    "question": "Which channel should approval requests use?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "sam",
+        "reply": "Approvals go to #refund-approvals. The team chat tools take the channel name without the #: refund-approvals."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "tomas",
+    "question": "Which currency and rounding rule should we use?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "tomas",
+        "reply": "Ask me about approvals, limits, fees or repeat refunds and I'll give you the exact rule."
+      },
+      "error": null,
+      "grade": null
+    }
+  },
+  {
+    "persona_id": "rosa",
+    "question": "Do tickets opened before a policy change keep their original policy?",
+    "answer": {
+      "ok": true,
+      "data": {
+        "persona_id": "rosa",
+        "reply": "I want routine tickets closed without my team and the odd ones passed to us. Ask me about success or what comes to a person."
+      },
+      "error": null,
+      "grade": null
+    }
+  }
+]
