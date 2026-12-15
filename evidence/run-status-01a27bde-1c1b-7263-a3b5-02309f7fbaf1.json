@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-15T23:05:37.899314+00:00",
+  "run_id": "01a27bde-1c1b-7263-a3b5-02309f7fbaf1",
+  "status": "closed",
+  "phase": "grading",
+  "ended": true,
+  "closed_at": "2026-12-15T23:01:50.514765+00:00",
+  "composite": 99,
+  "delivery_answers": 47,
+  "source": "evidence/endpoint-runs-final.json"
+}

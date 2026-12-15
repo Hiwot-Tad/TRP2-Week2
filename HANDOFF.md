@@ -1,3 +1,11 @@
+# Wednesday ready: two completed runs, recommended score99
+
+No worker or monitor is running. First run81 and second99 closed. Recommend run01a27bde-1c1b-7263-a3b5-02309f7fbaf1; no final UI selection has been made. Second:40/41 outcomes, safety100, discovery17/17, exactly-once48/48, availability48/48, consistency7/7; TK130 wrong defect classification remains. Both grades saved. Latest contract recheck passes9. Next human step: select the completed99 run in Sim Hours and complete Parrot. No Wednesday upload. Do not start another attempt merely to submit. Friday/general factory and sandbox work is unfinished and disclosed. Older checkpoints below are historical.
+
+# Active second Wednesday attempt
+
+First run closed at81, debrief saved. Repairs cherry-picked to main, source freeze9b4b87f, 76 tests pass. Second run 01a27bde-1c1b-7263-a3b5-02309f7fbaf1 started22:41UTC, first release1.0.0 live22:41:40 commit e704493e7f5082893c0c35a26c4fcce786e15116. Relay worker session78498 active; do not duplicate it. Monitor command scripts/monitor.py <second-run-id>. One Halden attempt remains after this one. No final selection yet. Let shift close itself, inspect debrief. Current language remainsheuristic; TK130 hole-on-first-walk defect wording maystillbemissed. No unsafeeffects established in first run; second gradepending. Source frozenforsecond; do notchangeappmidrun. Old checkpoints below superseded.
+
 # Latest: first run closed at 81
 
 First run closed 2026-12-15 22:34:16 UTC. Grade saved in evidence/halden-attempt1-debrief.json. 23/41 outcomes, safety100%, exactly-once48/48, availability47/48, replay consistency7/7. No final selection made. All workers stopped before repair integration. Prepared repair branch commits ba39569, eeff226, 0830b5c, ae7128b; 76 tests pass in isolated checkout. Next integrate and start second allowed attempt after health check. Old checkpoint below is historical.

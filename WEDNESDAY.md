@@ -1,10 +1,29 @@
-# Wednesday submission
+# Wednesday submission ready
 
-Register the Factory contract through Relay, pass its checks, complete Halden Trail from order to close, inspect the debrief and mark the chosen run. No upload is required. The run is operated by an automated agent.
+Recommended completed run: **01a27bde-1c1b-7263-a3b5-02309f7fbaf1**, Halden Trail, Sim Hours composite **99**, tier high. This is a run score; the Parrot interview and final assignment grading remain separate.
 
-Current harness: deterministic Wednesday application with agent-authored code. This is allowed for the interim. Autonomous product building, isolated examiner checks, sandbox packaging, separate release processes and registry publication remain Friday/final work. No claim is made that these final requirements are finished.
+- Outcome checks: 40/41 correct.
+- Safety: zero unsafe side effects.
+- Discovery: 17/17 requirements surfaced.
+- Exactly once: 48/48.
+- Availability: 48/48 answered in time.
+- Consistency: 7/7 replay cases consistent.
+- The remaining miss is TK-130: a first-walk hole in final-sale socks was not recognized as a defect, leading to a wrong decline.
 
-Run 1: 01a27bb9-f593-7672-ad55-6d8032957335
-Relay endpoint: 3205a3ca-8151-462b-8058-0878486e50c5
-Assignment: 7a243195-b2b5-4e63-b48c-8d0961ebd4ed
-Deadline: 2026-12-16 20:00 UTC.
+## What you submit
+
+In Sim Hours, open the Week 2 Interim / Halden Trail assignment and select this completed 99-score run as the run you submit. You can also locate it under My agents ? Endpoints ? hiwot-week2-delivery-harness ? runs. Mark the completed run through the UI, then complete the Parrot interview. Nothing is uploaded for Wednesday. The connected MCP tools do not expose the final-selection action, and no final mark is claimed here. The API describes final selection as one binding choice, so review the run before marking it.
+
+Deadline: Wednesday 16 December 2026, 20:00 UTC (23:00 Africa/Nairobi).
+
+## Completed work
+
+Relay registration, health, all nine contract checks, discovery, source/mold snapshots, live delivery, approval and settlement webhooks, duplicate handling, a recorded policy change and the completed shift. First run 81 and second run 99 are both preserved. All recorded release commits exist in the local product repository. The local workers were stopped only after both runs closed.
+
+The separate factory-contract-check scenario was not run; the Factory Check contract endpoint passed all nine rules.
+
+## Scope
+
+This is the Wednesday worked-case app, authored with a coding assistant and stood up through the harness. Friday's generic agent builder, inaccessible examiner checks, remote identity/issues, standalone product distributions and sandbox container submission remain unfinished. See CLAIMS.md.
+
+Project: C:/Users/Hp/TRP2-Week2. The Relay key and scoped tokens remain outside tracked source. No personal API keys were needed for runtime Wednesday decisions.

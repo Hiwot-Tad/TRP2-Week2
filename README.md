@@ -1,6 +1,6 @@
 # TRP2 Week 2: Verified Delivery Harness
 
-Wednesday implementation for the Halden Trail worked scenario. The project connects outward over Sim Hours Relay; no public URL is required. The Factory health check and all nine contract checks passed. The first Halden Trail run is in progress. No final grade or complete outcome claim is made yet.
+Wednesday implementation for the Halden Trail worked scenario. The project connects outward over Sim Hours Relay; no public URL is required. The Factory health check and all nine contract checks passed. Two Halden Trail runs closed with Sim Hours composites 81 and 99. The recommended 99 run has 40/41 outcomes correct, no unsafe effects and all 48 checks answered in time. It still needs UI selection and the Parrot interview. See WEDNESDAY.md.
 
 ## Run
 

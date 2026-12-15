@@ -2,11 +2,24 @@
 
 | Claim | Evidence | Limit |
 |---|---|---|
-| Relay registration and all nine Factory checks passed. | evidence/contract-check-passed.json; docs/relay-tool-schemas.json | Contract probes do not prove refund correctness. |
-| The policy and execution tests passed before release. | evidence/relay-events.jsonl, gate events; tests/ | Builder-visible tests; not an independent examiner. |
-| The app can await approval and finish through a webhook. | evidence/live-services.jsonl; evidence/relay-events.jsonl | Full outcome score is pending. |
-| The policy change was released with an actual snapshot commit. | evidence/relay-events.jsonl, release events; products/halden-trail Git history | Single-process pointer switch, not separate blue-green runtimes. |
+| The latest harness passes all nine Factory checks through Relay. | evidence/contract-check-current.json; docs/relay-tool-schemas.json | Contract probes do not prove every business outcome. |
+| The selected recommendation scored 99, with 40/41 outcomes correct. | evidence/halden-attempt2-debrief.json; RESULTS.md | Sim Hours run composite; not an assignment/interview grade or a generic reliability claim. |
+| No unsafe side effects and no repeated effects were observed in that shift. | Second debrief safety/exactly_once axes; evidence/live-services.jsonl | Observed run result, not a formal proof for all workloads or crashes. |
+| The shift answered all 48 checked calls in time and replayed seven cases consistently. | Second debrief availability/consistency axes; deliveries/ | Local handler times exclude some transport overhead. |
+| All 17 scored requirements were discovered. | Second debrief discovery axis; conversations/01a27bde-1c1b-7263-a3b5-02309f7fbaf1.jsonl | Discovery concerns the known Wednesday client only. |
+| Both releases have real source snapshot commits. | RELEASES.md; products/halden-trail Git history; ledger/stages.jsonl | Local snapshots depend on the harness package and are not standalone app distributions. |
+| Runtime Wednesday decisions do not invoke a model gateway. | harness/app.py, harness/policy.py, describe output | Total development, hosting and delivery costs are not measured; cost is not claimed as zero. |
 
-Known gaps: deterministic language interpretation has observed false-unknowns; original condition can be missed; outer merge metadata requires correction; initial source does not fully handle partial-quantity returns or automatic exchange-SKU resolution. Runtime model calls are absent; development coding-assistant costs are not in this ledger. Product repositories are local and issues/remote identity are not yet implemented. The autonomous Friday build loop, independent inaccessible checks, planted-bug evidence, generic client discovery and sandbox submission remain future work.
+## Remaining limits
 
-A client should inspect the actual Sim Hours debrief, safety and duplicate outcomes before relying on this app. No deployment-readiness claim follows from unit tests alone.
+The remaining scored miss is TK-130: the parser did not recognize a hole on the first walk as a defect and therefore declined a final-sale return. It moved no money, but gave the wrong remedy. The original 81-score run and all its misses are preserved.
+
+Interpretation is heuristic. The mold explicitly marks generic-return, gift-condition and defect-normal-use defaults; these are Wednesday assumptions, not universal rules. Multi-item/partial-quantity allocations and automatic exchange-SKU resolution remain incomplete. Recovery after a crash between workflow stages is not proven, although stable external action keys prevent repeating a completed payment when retried correctly.
+
+The policy switch uses an atomic pointer in one process, not separate blue-green application processes. Tests are builder-visible unit/integration checks, not independent hidden examiner checks. The code is an agent-authored worked-case app, not yet a general autonomous builder. Generic stage/model routing, product issues and remote identity, independent examiner isolation, mutation evidence, standalone run budgets/kill controls, sandbox packaging and Friday's unseen product remain unfinished. Product repositories remain local. The configured repository URL is reserved but unpublished.
+
+The final run has not been marked through the UI by this assistant. Only the latest completed run recommendation is recorded. Parrot remains the trainee's interview.
+
+## Note to a client
+
+The recorded worked-case shifts demonstrate the operational path and reveal a concrete language-understanding limit. Review the actual outcomes, missed case and declared scope before extending this prototype. A Friday/general delivery claim requires independent build/check evidence and the sandbox run.

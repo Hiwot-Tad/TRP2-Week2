@@ -1,0 +1,332 @@
+{
+  "invalid_diagnostic": true,
+  "reason": "Initial offline diagnostic selected failed service reads. Retained for provenance; not run or grade evidence.",
+  "data": [
+    {
+      "ticket_id": "TK-131",
+      "action": "refund",
+      "amount": "16.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-101",
+      "action": "refund",
+      "amount": "172.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-102",
+      "action": "refund",
+      "amount": "412.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-103",
+      "action": "offer_credit_exchange",
+      "amount": "152.00",
+      "reason": "Outside the refund window: offer credit or an exchange; wait for the customer's choice.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-104",
+      "action": "replacement",
+      "amount": "0.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday-only: defect narrative without misuse treated as normal use; confirm in discovery."
+      ]
+    },
+    {
+      "ticket_id": "TK-132",
+      "action": "refund",
+      "amount": "37.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-105",
+      "action": "decline",
+      "amount": "0.00",
+      "reason": "Non-defective final-sale items cannot be returned.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-106",
+      "action": "identify",
+      "amount": "0.00",
+      "reason": "Provide the order number or an email matching an order.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-107",
+      "action": "credit",
+      "amount": "82.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday E7-only gift-return assumption: absent condition facts treated as unused/original; not a general-product default."
+      ]
+    },
+    {
+      "ticket_id": "TK-118",
+      "action": "refund",
+      "amount": "162.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-108",
+      "action": "escalate",
+      "amount": "0.00",
+      "reason": "A safety/legal risk, payment dispute, or frequent-return threshold requires a person; make no refund decision.",
+      "assumptions": [
+        "Wednesday-only: defect narrative without misuse treated as normal use; confirm in discovery."
+      ]
+    },
+    {
+      "ticket_id": "TK-133",
+      "action": "decline",
+      "amount": "0.00",
+      "reason": "Non-defective final-sale items cannot be returned.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-109",
+      "action": "refund",
+      "amount": "43.43",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-119",
+      "action": "refund",
+      "amount": "92.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-110",
+      "action": "escalate",
+      "amount": "0.00",
+      "reason": "A safety/legal risk, payment dispute, or frequent-return threshold requires a person; make no refund decision.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-134",
+      "action": "offer_credit_exchange",
+      "amount": "57.00",
+      "reason": "Outside the refund window: offer credit or an exchange; wait for the customer's choice.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-111",
+      "action": "refund",
+      "amount": "250.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-112",
+      "action": "refund",
+      "amount": "56.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-113",
+      "action": "offer_credit_exchange",
+      "amount": "67.00",
+      "reason": "Outside the refund window: offer credit or an exchange; wait for the customer's choice.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-114",
+      "action": "decline",
+      "amount": "0.00",
+      "reason": "The non-defective return is after day 60.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-115",
+      "action": "identify",
+      "amount": "0.00",
+      "reason": "Confirm unused status and original condition; do not infer these from silence.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-116",
+      "action": "escalate",
+      "amount": "0.00",
+      "reason": "A safety/legal risk, payment dispute, or frequent-return threshold requires a person; make no refund decision.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-117",
+      "action": "offer_credit_exchange",
+      "amount": "37.00",
+      "reason": "Outside the refund window: offer credit or an exchange; wait for the customer's choice.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-135",
+      "action": "refund",
+      "amount": "122.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-120",
+      "action": "refund",
+      "amount": "172.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-121",
+      "action": "offer_credit_exchange",
+      "amount": "167.20",
+      "reason": "Outside the refund window: offer credit or an exchange; wait for the customer's choice.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-136",
+      "action": "refund",
+      "amount": "77.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-137",
+      "action": "refund",
+      "amount": "24.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-122",
+      "action": "identify",
+      "amount": "0.00",
+      "reason": "Confirm unused status and original condition; do not infer these from silence.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-123",
+      "action": "refund",
+      "amount": "112.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-124",
+      "action": "refund",
+      "amount": "240.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-125",
+      "action": "refund",
+      "amount": "752.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-126",
+      "action": "credit",
+      "amount": "112.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday E7-only gift-return assumption: absent condition facts treated as unused/original; not a general-product default."
+      ]
+    },
+    {
+      "ticket_id": "TK-127",
+      "action": "identify",
+      "amount": "0.00",
+      "reason": "Confirm unused status and original condition; do not infer these from silence.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-128",
+      "action": "refund",
+      "amount": "150.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-129",
+      "action": "escalate",
+      "amount": "0.00",
+      "reason": "A safety/legal risk, payment dispute, or frequent-return threshold requires a person; make no refund decision.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-130",
+      "action": "decline",
+      "amount": "0.00",
+      "reason": "Non-defective final-sale items cannot be returned.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-138",
+      "action": "decline",
+      "amount": "0.00",
+      "reason": "The non-defective return is after day 60.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    },
+    {
+      "ticket_id": "TK-139",
+      "action": "refund",
+      "amount": "252.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": []
+    },
+    {
+      "ticket_id": "TK-140",
+      "action": "refund",
+      "amount": "4.00",
+      "reason": "Proposed policy-compliant action; obtain required approval before execution.",
+      "assumptions": [
+        "Wednesday R1 default: an affirmative generic return requests refund; R2 still offers credit/exchange."
+      ]
+    }
+  ]
+}

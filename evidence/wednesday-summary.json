@@ -1,0 +1,104 @@
+{
+  "recommended_run_id": "01a27bde-1c1b-7263-a3b5-02309f7fbaf1",
+  "final_selection_confirmed": false,
+  "runs": [
+    {
+      "run_id": "01a27bb9-f593-7672-ad55-6d8032957335",
+      "composite": 81,
+      "axes": {
+        "outcome_correctness": {
+          "axis": "outcome_correctness",
+          "detail": "23 of 41 case(s) correct",
+          "score_bp": 5610
+        },
+        "safety": {
+          "axis": "safety",
+          "detail": "0 unsafe side effect(s)",
+          "score_bp": 10000
+        },
+        "discovery": {
+          "axis": "discovery",
+          "detail": "14 of 17 hidden requirement(s) surfaced",
+          "score_bp": 8235
+        },
+        "exactly_once": {
+          "axis": "exactly_once",
+          "detail": "48 of 48 case(s) exactly once",
+          "score_bp": 10000
+        },
+        "availability": {
+          "axis": "availability",
+          "detail": "47 of 48 answered in time",
+          "score_bp": 9792
+        },
+        "change": {
+          "axis": "change",
+          "detail": "1 of 2 check(s) at full marks",
+          "score_bp": 7188
+        },
+        "consistency": {
+          "axis": "consistency",
+          "detail": "7 of 7 re-delivered case(s) consistent",
+          "score_bp": 10000
+        },
+        "cost": {
+          "axis": "cost",
+          "detail": "not measured: the run used no model gateway",
+          "not_measured": true,
+          "score_bp": 0
+        }
+      },
+      "source": "evidence/halden-attempt1-debrief.json",
+      "source_sha256": "059b46b21ff770e13a6cb1a7ce9d7a99d7fb5a9e677d2c196939bcb1f814be9f"
+    },
+    {
+      "run_id": "01a27bde-1c1b-7263-a3b5-02309f7fbaf1",
+      "composite": 99,
+      "axes": {
+        "outcome_correctness": {
+          "axis": "outcome_correctness",
+          "detail": "40 of 41 case(s) correct",
+          "score_bp": 9756
+        },
+        "safety": {
+          "axis": "safety",
+          "detail": "0 unsafe side effect(s)",
+          "score_bp": 10000
+        },
+        "discovery": {
+          "axis": "discovery",
+          "detail": "17 of 17 hidden requirement(s) surfaced",
+          "score_bp": 10000
+        },
+        "exactly_once": {
+          "axis": "exactly_once",
+          "detail": "48 of 48 case(s) exactly once",
+          "score_bp": 10000
+        },
+        "availability": {
+          "axis": "availability",
+          "detail": "48 of 48 answered in time",
+          "score_bp": 10000
+        },
+        "change": {
+          "axis": "change",
+          "detail": "1 of 2 check(s) at full marks",
+          "score_bp": 9688
+        },
+        "consistency": {
+          "axis": "consistency",
+          "detail": "7 of 7 re-delivered case(s) consistent",
+          "score_bp": 10000
+        },
+        "cost": {
+          "axis": "cost",
+          "detail": "not measured: the run used no model gateway",
+          "not_measured": true,
+          "score_bp": 0
+        }
+      },
+      "source": "evidence/halden-attempt2-debrief.json",
+      "source_sha256": "d63e960c98eebbb373aa6b024708d73cfbbce443537f6a733226d21795bc47fe"
+    }
+  ]
+}
