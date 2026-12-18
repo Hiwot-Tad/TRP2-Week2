@@ -1,2 +1,3 @@
 requests==2.34.2
 tzdata>=2025.1
+jsonschema==4.26.0

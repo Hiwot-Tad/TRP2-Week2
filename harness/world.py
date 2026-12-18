@@ -22,6 +22,9 @@ class World:
    if old is not None:return old
   for attempt in range(7):
    start=time.monotonic()
+   deadline=getattr(self.local,'deadline',None)
+   if deadline and start>=deadline:raise ServiceError('delivery_deadline')
+   if deadline:self.client().timeout=max(0.2,min(18,deadline-start))
    try:
     raw=unwrap(self.client().call(name,args));data=raw.get('data',raw) if isinstance(raw,dict) else raw
     if isinstance(raw,dict) and raw.get('ok') is False:raise ServiceError((raw.get('error') or {}).get('code','world_error'))
@@ -37,7 +40,9 @@ class World:
     self.audit(name,args,None,attempt,start,code)
     transient=any(v in str(code).lower() for v in ['unavailable','timeout','connection','503','reset','temporar'])
     if not transient or attempt==6:raise
-    time.sleep(min(0.5*2**attempt,4))
+    delay=min(0.5*2**attempt,4)
+    if deadline and time.monotonic()+delay>=deadline:raise ServiceError('delivery_deadline')
+    time.sleep(delay)
  def audit(self,name,args,result,attempt,start,error):
   path=ROOT/'evidence'/('practice-services.jsonl' if self.practice else 'live-services.jsonl')
   record={'at':datetime.now(timezone.utc).isoformat(),'run_id':self.run_id,'tool':name,'arguments':args,'response':result,'attempt':attempt,'elapsed_ms':round((time.monotonic()-start)*1000),'error':error}

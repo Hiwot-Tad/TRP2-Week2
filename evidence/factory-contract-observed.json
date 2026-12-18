@@ -1,0 +1,8 @@
+{
+  "source": "Connected Sim Hours endpoint_check_contract response",
+  "checked_at": "2026-12-17T21:35:55.353464+00:00",
+  "endpoint_id": "3205a3ca-8151-462b-8058-0878486e50c5",
+  "passed": true,
+  "returned_rules": 9,
+  "scope": "Factory contract probe; not an end-to-end scenario"
+}

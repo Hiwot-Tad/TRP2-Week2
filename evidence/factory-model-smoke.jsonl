@@ -1,0 +1,2 @@
+{"at": "2026-12-17T21:27:39.441159+00:00", "role": "builder", "model": "nvidia/nemotron-3.5-lightning-30b-a3b", "passed": true, "response": {"amount_cents": 17200, "reason": "18000 minus 800"}, "scope": "small JSON smoke, not app-building evidence"}
+{"at": "2026-12-17T21:27:49.490702+00:00", "role": "examiner", "model": "gemini-3.5-flash-lite", "passed": true, "response": {"amount_cents": 17200, "reason": "18000 minus 800"}, "scope": "small JSON smoke, not app-building evidence"}

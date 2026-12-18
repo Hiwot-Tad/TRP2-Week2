@@ -1,0 +1,10 @@
+{
+  "state": "local_checks_passed_waiting_for_permission",
+  "unit_tests_passed": 104,
+  "initial_synthetic_commit": "779b25df7b5d98b51742f98a87f77609ad4114ce",
+  "change_synthetic_commit": "ed2f1855204e306326286cb413d446f19e5ea5ce",
+  "simhours_access_during_local_continuation": false,
+  "worker_running": false,
+  "friday_run_started": false,
+  "github_extra_repo_authorization_pending": true
+}

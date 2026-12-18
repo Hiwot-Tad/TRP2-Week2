@@ -41,7 +41,9 @@ class Relay:
   if tool=='order_status':
    _,record=self.order(run_id,args['order_id'])
    if not record:return {'state':'failed','stage':'lookup','note':'Unknown order'}
-   return {k:record[k] for k in ['state','stage','note','release'] if record.get(k) is not None}
+   result={k:record[k] for k in ['state','stage','note'] if record.get(k) is not None}
+   if record.get('release'):result['release']=record['release'].get('version') if isinstance(record['release'],dict) else record['release']
+   return result
   if tool=='deliver':
    key=self.key(run_id,args['request_id'])
    with self.lock:lock=self.business_locks.setdefault(key,threading.RLock())
@@ -173,6 +175,7 @@ class Relay:
     result=unwrap(client.call('endpoint_inbox_next',{'wait_s':20}));item=result.get('item')
     if not item:continue
     mid=item['message_id']
+    client.call('endpoint_inbox_ack',{'message_id':mid})
     with self.lock:
      if mid in self.active:continue
      self.active.add(mid)

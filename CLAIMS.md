@@ -1,3 +1,7 @@
+# Saturday claim scope
+
+Current engineering claims and limits are in docs/FACTORY_DESIGN.md, docs/SATURDAY_KNOWN_GAPS.md and FACTORY_RESULTS.md. Generated factory code passes a complete synthetic build and changed-release rehearsal; see LOCAL_READY.md and evidence/factory-build-smoke.jsonl / factory-change-smoke.jsonl. Friday outcomes remain unmeasured. Wednesday final selection is confirmed in evidence/wednesday-final-confirmed.json. Earlier Wednesday scope statements below are historical; do not interpret their then-missing features as a current inventory.
+
 # Wednesday claims and known gaps
 
 | Claim | Evidence | Limit |

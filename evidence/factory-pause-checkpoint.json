@@ -1,0 +1,10 @@
+{
+  "status": "paused_by_user",
+  "worker_stopped": true,
+  "synthetic_process_stopped": true,
+  "project_containers_running_at_check": 0,
+  "interrupted_synthetic_run": "synthetic-build-1797544023",
+  "last_published_commit": "97e726b910578a4861f449b75065237f720c34df",
+  "friday_run_started": false,
+  "extra_product_repo_creation_authorized": false
+}

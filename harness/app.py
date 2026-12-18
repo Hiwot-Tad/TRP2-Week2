@@ -26,7 +26,7 @@ def ticket_record(data):
    if key in data:
     if key.startswith('merged') and result.get(key) and data[key] and result[key]!=data[key]:raise ServiceError('ticket_merge_mismatch')
     result[key]=data[key] or result.get(key) if key.startswith('merged') else data[key]
-  if not result.get('text') and data.get('text'):result['text']=data['text']
+  if 'text' in data and data['text'] is not None:result['text']=data['text']
  return result
 
 def structured_bool(raw,*keys):

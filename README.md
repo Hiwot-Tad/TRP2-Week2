@@ -1,3 +1,9 @@
+# Saturday reusable factory
+
+See SATURDAY.md for the new worker, docs/FACTORY_DESIGN.md for architecture, FACTORY_RESULTS.md for measured engineering checks and docs/SATURDAY_KNOWN_GAPS.md for unfinished verification. The tutor has removed the sandbox submission; the endpoint uses Relay.
+
+Wednesday final selection is now confirmed by Sim Hours in evidence/wednesday-final-confirmed.json. Historical notes below describe the earlier checkpoint.
+
 # TRP2 Week 2: Verified Delivery Harness
 
 Wednesday implementation for the Halden Trail worked scenario. The project connects outward over Sim Hours Relay; no public URL is required. The Factory health check and all nine contract checks passed. Two Halden Trail runs closed with Sim Hours composites 81 and 99. The recommended 99 run has 40/41 outcomes correct, no unsafe effects and all 48 checks answered in time. It still needs UI selection and the Parrot interview. See WEDNESDAY.md.

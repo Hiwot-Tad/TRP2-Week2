@@ -6,6 +6,10 @@ from harness.store import Store
 root=Path(__file__).resolve().parents[1]
 registration=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig'))
 values=[registration['relay_key']]
+from harness.factory_config import load_credentials
+for name in ('keys.env','runtime.env'):
+ candidate=Path(sys.argv[1]).parent/name
+ if candidate.exists():values.extend(load_credentials(candidate).values())
 for record in Store(root/'.state/state.sqlite3').all('orders').values():
  w=record.get('args',{}).get('world',{})
  values.extend(str(w[k]) for k in ['factory_token','app_token'] if w.get(k))
