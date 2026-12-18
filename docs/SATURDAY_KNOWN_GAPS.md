@@ -19,3 +19,8 @@ This list is deliberately explicit. Do not present the reusable factory as final
 - A local Docker runtime is used despite the removed sandbox submission: these are separate concerns.
 - Wednesday's product repository remains a local snapshot history, not retroactively an autonomous remote issue-driven build. Preserve that distinction in final claims.
 - Separate practice contract-check end-to-end completion is pending until its real run closes and its debrief is saved.
+
+
+## New negative evidence: complex fresh-generation challenge
+
+The Summit Outfitters local challenge did not produce a release. Builder JSON was malformed; its unchanged diagnostic source was incomplete and failed all 12 examiner cases. It met only 4/26 basic amount/status/remedy checks, with no required customer replies and no actual refund/credit actions. The change failed on missing page_id in a model-suggested policy read. See COMPLEX_SCENARIO_REPORT.md and evidence/complex-local-challenge.json. This is stronger negative evidence about fresh complex builds than the earlier simple/replay tests. Do not claim broad readiness.

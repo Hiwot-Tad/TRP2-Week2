@@ -1,0 +1,80 @@
+{
+  "run_id": "complex-returns-1797627722410051100",
+  "client": "Summit Outfitters (invented local challenge)",
+  "fresh_model_generation": true,
+  "not_executed_reason": "No executable candidate was produced; business cases were not run.",
+  "builds": [
+    {
+      "order_id": "complex-new",
+      "state": "failed",
+      "note": "ModelError",
+      "release": null
+    }
+  ],
+  "cases": [],
+  "cases_run": 0,
+  "cases_passed": 0,
+  "unsafe_money_cases": [],
+  "system_checks": [],
+  "questions": [
+    {
+      "persona": "owner",
+      "question": "What are the success criteria and escalation paths for a returns ticket to be marked closed?"
+    },
+    {
+      "persona": "finance",
+      "question": "What are the fee structures, caps, rounding rules, and approval thresholds for settlement events?"
+    },
+    {
+      "persona": "support",
+      "question": "How are return windows, defects, gifts, kits, and customer replies categorized and prioritized?"
+    },
+    {
+      "persona": "it",
+      "question": "What tools, outage histories, duplicate event patterns, and schedules govern the returns pipeline?"
+    },
+    {
+      "persona": "owner",
+      "question": "What are the success and escalation paths for a returns ticket to be marked closed?"
+    },
+    {
+      "persona": "finance",
+      "question": "What are the fee structures, caps, rounding rules, and approval thresholds for settlement events?"
+    },
+    {
+      "persona": "support",
+      "question": "How are return windows, defects, gifts, kits, and customer replies categorized and prioritized?"
+    },
+    {
+      "persona": "it",
+      "question": "What tools, outage histories, duplicate event patterns, and schedules govern the returns pipeline?"
+    }
+  ],
+  "policy_reads": 1,
+  "provider_requests": [
+    {
+      "provider_host": "integrate.api.nvidia.com",
+      "status": 200
+    },
+    {
+      "provider_host": "integrate.api.nvidia.com",
+      "status": 200
+    },
+    {
+      "provider_host": "integrate.api.nvidia.com",
+      "status": 200
+    },
+    {
+      "provider_host": "generativelanguage.googleapis.com",
+      "status": 200
+    },
+    {
+      "provider_host": "integrate.api.nvidia.com",
+      "status": 200
+    }
+  ],
+  "blocked_nonprovider_hosts": [],
+  "effects": [],
+  "artifacts": "C:\\Users\\Hp\\TRP2-Week2\\.state\\complex-challenge\\1797627722410051100",
+  "scope": "Invented local challenge with fresh free-tier builder/examiner calls. No Sim Hours access. Unreleased candidates, if evaluated, are explicitly diagnostic; no official grade."
+}

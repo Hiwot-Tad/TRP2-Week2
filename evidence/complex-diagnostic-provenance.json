@@ -1,0 +1,8 @@
+{
+  "mode": "unreleased diagnostic only",
+  "receipt": ".state\\model-responses\\b76e405263f0a483486edfe44cb569c318b96968eeb60d7c1f8b5bcc9a640c15.json",
+  "source_sha256": "41a15b6e87299ed5c31d1c1f1eeec918f577e34d1e886f32dac82ad66aa8e7c7",
+  "ignored_trailing_wrapper": "\"}",
+  "app_source_edited": false,
+  "baseline_release_failed": true
+}

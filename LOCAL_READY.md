@@ -1,3 +1,5 @@
+> IMPORTANT NEW RESULT: The later complex fresh-generation test failed. Read COMPLEX_SCENARIO_REPORT.md before relying on the earlier local-readiness statement below.
+
 # Local factory checkpoint
 
 The local reusable factory has completed an invented-client build and an independently checked change. This is engineering evidence, not a Friday assignment result.

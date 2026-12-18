@@ -27,3 +27,8 @@ The final run has not been marked through the UI by this assistant. Only the lat
 ## Note to a client
 
 The recorded worked-case shifts demonstrate the operational path and reveal a concrete language-understanding limit. Review the actual outcomes, missed case and declared scope before extending this prototype. A Friday/general delivery claim requires independent build/check evidence and the sandbox run.
+
+
+## New negative evidence: complex fresh-generation challenge
+
+The Summit Outfitters local challenge did not produce a release. Builder JSON was malformed; its unchanged diagnostic source was incomplete and failed all 12 examiner cases. It met only 4/26 basic amount/status/remedy checks, with no required customer replies and no actual refund/credit actions. The change failed on missing page_id in a model-suggested policy read. See COMPLEX_SCENARIO_REPORT.md and evidence/complex-local-challenge.json. This is stronger negative evidence about fresh complex builds than the earlier simple/replay tests. Do not claim broad readiness.

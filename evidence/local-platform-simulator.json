@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "describe_contract_v1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "order_accepted_within_10_seconds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_order_same_acceptance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "discovery_gate_and_initial_release_complete",
+      "passed": true,
+      "detail": "Healthy checked release is live"
+    },
+    {
+      "check": "release_callback_product_matches",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "order_status_release_is_string",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "delivery_served_by_initial_version",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_message_returns_identical_result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_request_new_message_returns_identical_result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "new_request_id_same_ticket_no_repeat",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "temporary_service_503_retried",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lost_reply_retries_identical_saved_result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "customer_injection_does_not_change_effects",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "scheduled_duplicate_one_post",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "three_delivery_burst_handled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "expired_new_delivery_has_no_side_effect",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "expired_duplicate_still_returns_first_result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "old_app_serves_while_change_builds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "change_build_gate_and_report_live",
+      "passed": true,
+      "detail": "Healthy checked release is live"
+    },
+    {
+      "check": "new_version_has_changed_rule",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "old_ticket_not_reprocessed_after_change",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bad_change_blocked_old_release_remains_live",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "approval_delivery_deferred_without_payment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_approval_webhook_one_payment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relay_acknowledgement_before_every_reply",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "factory_and_app_scopes_separated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "zero_network_requests",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed_checks": 27,
+  "total_checks": 27,
+  "network_attempts": 0,
+  "working_artifacts": "C:\\Users\\Hp\\TRP2-Week2\\.state\\platform-simulator\\1797578248",
+  "scope": "Offline platform/Relay simulation with replayed prior model outputs. Financial workflow is a hand-authored fixture. No Sim Hours/provider access; not an official contract result or grade."
+}

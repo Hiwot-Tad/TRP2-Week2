@@ -1,3 +1,5 @@
+> Latest evidence: the complex fresh-generation challenge failed. Read COMPLEX_SCENARIO_REPORT.md; the earlier replay-based 27-check simulation does not prove complex app-building capability.
+
 # Saturday reusable factory
 
 See SATURDAY.md for the new worker, docs/FACTORY_DESIGN.md for architecture, FACTORY_RESULTS.md for measured engineering checks and docs/SATURDAY_KNOWN_GAPS.md for unfinished verification. The tutor has removed the sandbox submission; the endpoint uses Relay.
