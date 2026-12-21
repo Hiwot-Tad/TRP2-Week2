@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-19T10:07:34.489816+00:00",
+  "scope": "Mocked GitHub API and pushes; real Git credential protocol uses synthetic token only.",
+  "results": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_github_publishing.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_actual_git_helper_protocol_works_offline (test_github_publishing.GitHubPublishingTests.test_actual_git_helper_protocol_works_offline) ... ok\ntest_api_auth_failure_does_not_cache_session (test_github_publishing.GitHubPublishingTests.test_api_auth_failure_does_not_cache_session) ... ok\ntest_api_identity_mismatch_rejected (test_github_publishing.GitHubPublishingTests.test_api_identity_mismatch_rejected) ... ok\ntest_api_uses_dedicated_token_without_git_credential_lookup (test_github_publishing.GitHubPublishingTests.test_api_uses_dedicated_token_without_git_credential_lookup) ... ok\ntest_commit_uses_verified_url_and_checks_remote_sha (test_github_publishing.GitHubPublishingTests.test_commit_uses_verified_url_and_checks_remote_sha) ... ok\ntest_dedicated_file_owner_and_token (test_github_publishing.GitHubPublishingTests.test_dedicated_file_owner_and_token) ... ok\ntest_git_uses_scoped_helper_and_keeps_token_out_of_arguments_and_env (test_github_publishing.GitHubPublishingTests.test_git_uses_scoped_helper_and_keeps_token_out_of_arguments_and_env) ... ok\ntest_helper_only_answers_configured_product_namespace (test_github_publishing.GitHubPublishingTests.test_helper_only_answers_configured_product_namespace) ... ok\ntest_helper_refuses_other_hosts_accounts_or_repositories (test_github_publishing.GitHubPublishingTests.test_helper_refuses_other_hosts_accounts_or_repositories) ... ok\ntest_helper_store_and_erase_never_print_token (test_github_publishing.GitHubPublishingTests.test_helper_store_and_erase_never_print_token) ... ok\ntest_missing_token_rejected (test_github_publishing.GitHubPublishingTests.test_missing_token_rejected) ... ok\ntest_owner_mismatch_rejected (test_github_publishing.GitHubPublishingTests.test_owner_mismatch_rejected) ... ok\ntest_prepare_public_repo_issue_and_local_commit_identity (test_github_publishing.GitHubPublishingTests.test_prepare_public_repo_issue_and_local_commit_identity) ... ok\ntest_visibility_mismatch_rejected_without_making_repo_public (test_github_publishing.GitHubPublishingTests.test_visibility_mismatch_rejected_without_making_repo_public) ... ok\ntest_wrong_remote_owner_rejected (test_github_publishing.GitHubPublishingTests.test_wrong_remote_owner_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 9.288s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "output": "........................................................................................................................................................................\n----------------------------------------------------------------------\nRan 168 tests in 12.119s\n\nOK\n"
+    }
+  ]
+}

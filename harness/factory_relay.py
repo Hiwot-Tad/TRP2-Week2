@@ -5,6 +5,7 @@ from pathlib import Path
 from harness.relay import Relay,ROOT
 from harness.factory_config import load_config,load_credentials
 from harness.factory_records import Records,now
+from harness.github_auth import load_github_credentials
 from harness.factory_models import Models
 from harness.factory_pipeline import Pipeline
 from harness.factory_runtime import Broker,RuntimeErrorSafe
@@ -36,10 +37,18 @@ class FactoryRelay(Relay):
     def __init__(self,registration,config=None):
         super().__init__(registration)
         self.factory_config=load_config(config)
+        # A fresh connection must not silently revive historical client runs.
+        self.resume_unfinished_orders=self.factory_config.get("resume_unfinished_orders",False)
+        self.reply_client_count=self.factory_config.get("relay_reply_clients",2)
         keys={}
         for path in self.factory_config.get("credentials_files",[self.factory_config.get("credentials_file")]):
             keys.update({k:v for k,v in load_credentials(path).items() if v})
-        self.records=Records(ROOT,[self.config["relay_key"],*keys.values()])
+        redactions=[self.config["relay_key"],*keys.values()]
+        publishing=self.factory_config.get("github",{})
+        if publishing.get("enabled"):
+            credentials=load_github_credentials(publishing.get("credentials_file"),publishing["owner"])
+            redactions.append(credentials["token"])
+        self.records=Records(ROOT,redactions)
         self.models=Models(self.factory_config,keys,self.store,self.records)
         self.pipeline=Pipeline(ROOT,self.factory_config,self.models,self.records,self.store)
         self.build_locks={};self.delivery_clock=threading.local()
@@ -75,6 +84,7 @@ class FactoryRelay(Relay):
         with lock:
             record=self.store.get("orders",key)
             if record.get("state")=="live":return
+            activated=False
             args=record["args"];world=args.get("world",{});run_id=record["run_id"]
             if not str(world.get("mcp_url","")).startswith("https://"):
                 return super().build(key)
@@ -88,12 +98,19 @@ class FactoryRelay(Relay):
                 prior=self.product(run_id,record["product_id"])
                 if args["kind"]=="change" and not prior:raise ValueError("change_before_initial_release")
                 factory=World(world,run_id,self.store,practice=True)
-                release=self.pipeline.build(args,record["product_id"],factory,
-                    lambda state,stage,note:self.progress(key,state,stage,note),prior)
+                if record.get("stage")=="release_ack_pending":
+                    pending=record["release"]
+                    if not prior or prior["version"]!=pending["version"]:raise ValueError("pending_release_superseded")
+                    release=self.store.get("factory_versions",run_id+":"+record["product_id"]+":"+pending["version"])
+                    if not release:raise ValueError("pending_release_not_found")
+                else:
+                    release=self.pipeline.build(args,record["product_id"],factory,
+                        lambda state,stage,note:self.progress(key,state,stage,note),prior)
                 version_key=run_id+":"+record["product_id"]+":"+release["version"]
                 self.store.put("factory_versions",version_key,release)
                 # Existing handlers retain the release they captured. Old files stay present.
                 with self.lock:self.store.put("products",self.key(run_id,record["product_id"]),release)
+                activated=True
                 public={k:v for k,v in release.items() if k in ("product_id","version","repo_url","commit_sha")}
                 if args["kind"]=="new_product":
                     result=factory.call("mark_build_complete",{"order_id":args["order_id"],"release":public})
@@ -107,7 +124,14 @@ class FactoryRelay(Relay):
             except Exception as exc:
                 # Never forward raw provider/network errors containing URLs, tokens or credentials.
                 code=str(exc)[:160] if isinstance(exc,ValueError) else type(exc).__name__
-                self.progress(key,"failed","factory",code)
+                if activated:
+                    # The checked version is already serving. Do not misreport a failed
+                    # candidate or roll back after it may have performed business effects.
+                    record.update(state="deploying",stage="release_ack_pending",
+                        note="Checked version is serving; release notification failed",release=public,
+                        notification_error=code)
+                    self.store.put("orders",key,record)
+                else:self.progress(key,"failed","factory",code)
                 self.records.append("evidence","factory-errors.jsonl",{"run_id":run_id,"order_id":args["order_id"],
                     "error_type":type(exc).__name__,"code":code})
     def webhook(self,item):

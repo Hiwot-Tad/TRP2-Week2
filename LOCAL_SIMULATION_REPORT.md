@@ -29,7 +29,7 @@ The financial workflow was a labelled hand-authored fixture, separate from the g
 | scheduled duplicate one post | Passed |
 | three delivery burst handled | Passed |
 | expired new delivery has no side effect | Passed |
-| expired duplicate still returns first result | Passed |
+| expired duplicate has no repeat side effect | Passed |
 | old app serves while change builds | Passed |
 | change build gate and report live | Passed |
 | new version has changed rule | Passed |
@@ -63,8 +63,6 @@ Result data, observed effects and release callbacks are in evidence/local-platfo
 - Actual provider quota/availability and fresh build quality on an unfamiliar request.
 - Friday's real rules, tools, outcomes and traffic volume.
 - General crash recovery, arbitrary reordered events and broader concurrent load.
-- Remote product repository/issue publication, still awaiting authorization.
+- A product repository publication tied to a successful Larkspur release; the synthetic publishing path was separately verified.
 
-The next official check requires explicit user permission. Do not connect to Sim Hours or submit anything automatically.
-
-This report uses the first completed 27-check simulation. The later portability rerun was interrupted by the server restart and is not claimed as completed. The newer complex fresh-generation challenge is reported separately in COMPLEX_SCENARIO_REPORT.md.
+The recorded Larkspur attempt failed before release. Any new Sim Hours run or check requires the user's explicit direction.

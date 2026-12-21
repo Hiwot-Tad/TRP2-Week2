@@ -23,6 +23,8 @@ class Store:
    c.execute('INSERT OR IGNORE INTO records VALUES(?,?,?)',(namespace,str(key),json.dumps(value)))
    r=c.execute('SELECT value FROM records WHERE namespace=? AND key=?',(namespace,str(key))).fetchone()
   return json.loads(r[0])
+ def delete(self,namespace,key):
+  with self.lock,self.db() as c:c.execute('DELETE FROM records WHERE namespace=? AND key=?',(namespace,str(key)))
  def all(self,namespace):
   with self.lock,self.db() as c:rows=c.execute('SELECT key,value FROM records WHERE namespace=?',(namespace,)).fetchall()
   return {k:json.loads(v) for k,v in rows}

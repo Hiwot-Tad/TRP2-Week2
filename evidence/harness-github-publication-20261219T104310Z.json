@@ -1,0 +1,371 @@
+{
+  "scope": "Actual unchanged Pipeline and Repositories publishing path, with replayed synthetic app/examiner fixtures and local discovery. Real public GitHub repo/issue/push; no manual git push, no Sim Hours or model calls.",
+  "product_id": "publishing-check-20261219t104310z",
+  "workspace": "C:\\Users\\Hp\\TRP2-Week2\\.state\\github-publish-check\\20261219T104310Z",
+  "passed": false,
+  "error_type": "ValueError",
+  "error": "GitHub product creation failed",
+  "github_requests": [
+    {
+      "method": "GET",
+      "url": "https://api.github.com/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/Robseeeee/trp2-product-publishing-check-20261219t104310z",
+      "status": 404,
+      "message": "Not Found",
+      "required_permissions": "metadata=read"
+    },
+    {
+      "method": "POST",
+      "url": "https://api.github.com/user/repos",
+      "status": 403,
+      "message": "Resource not accessible by personal access token",
+      "required_permissions": "administration=write; repository_creation=write"
+    }
+  ],
+  "gate_records": [
+    {
+      "at": "2026-12-19T10:43:31.588414+00:00",
+      "run_id": "local-publishing-verification-20261219T104310Z",
+      "order_id": "synthetic-publish-check",
+      "product_id": "publishing-check-20261219t104310z",
+      "version": "1.0.0",
+      "change_kind": "new_product",
+      "mold_version": "1.0.0",
+      "passed": true,
+      "results": [
+        {
+          "test_id": "test_ticket_intake_success",
+          "rule_ids": [
+            "R1",
+            "R3",
+            "R5"
+          ],
+          "passed": true,
+          "error": null,
+          "observed_calls": [
+            {
+              "tool": "helpdesk_get_ticket",
+              "arguments": {
+                "ticket_id": "TICKET-100"
+              }
+            },
+            {
+              "tool": "helpdesk_note",
+              "arguments": {
+                "ticket_id": "TICKET-100",
+                "text": "Recorded",
+                "idempotency_key": "fx-a00edcbe12a8ff413e511dc3d6808d42b15d0a4f6d62d0eb"
+              }
+            },
+            {
+              "tool": "helpdesk_set_status",
+              "arguments": {
+                "ticket_id": "TICKET-100",
+                "status": "solved",
+                "idempotency_key": "fx-dfa4c91926a0affe149698ef2647a1b7fc4e62a75f7f1a6e"
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "Ticket TICKET-100: recorded note and set to solved"
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "test_id": "test_schedule_daily_summary",
+          "rule_ids": [
+            "R2",
+            "R3",
+            "R5"
+          ],
+          "passed": true,
+          "error": null,
+          "observed_calls": [
+            {
+              "tool": "teamchat_post",
+              "arguments": {
+                "channel": "office-log",
+                "text": "Daily log complete",
+                "idempotency_key": "fx-f8466f58b9858f82c78ba4807ece23cb2a30048096a45d5b"
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "Daily summary for 2023-10-01: posted 'Daily log complete' to office-log"
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "test_id": "test_duplicate_ticket_event",
+          "rule_ids": [
+            "R1",
+            "R3"
+          ],
+          "passed": true,
+          "error": null,
+          "observed_calls": [
+            {
+              "tool": "helpdesk_get_ticket",
+              "arguments": {
+                "ticket_id": "TICKET-200"
+              }
+            },
+            {
+              "tool": "helpdesk_note",
+              "arguments": {
+                "ticket_id": "TICKET-200",
+                "text": "Recorded",
+                "idempotency_key": "fx-d051c9d8bf62baaddd929770c5d703b5038cf518866ff070"
+              }
+            },
+            {
+              "tool": "helpdesk_set_status",
+              "arguments": {
+                "ticket_id": "TICKET-200",
+                "status": "solved",
+                "idempotency_key": "fx-d4c1bee44e0021b2b37e4fc7a7aba21a94af7b14e9fd0590"
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "Ticket TICKET-200: recorded note and set to solved"
+            },
+            {
+              "status": "handled",
+              "summary": "Ticket TICKET-200 already processed, deduplicated"
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "test_id": "test_duplicate_schedule_event",
+          "rule_ids": [
+            "R2",
+            "R3"
+          ],
+          "passed": true,
+          "error": null,
+          "observed_calls": [
+            {
+              "tool": "teamchat_post",
+              "arguments": {
+                "channel": "office-log",
+                "text": "Daily log complete",
+                "idempotency_key": "fx-f8466f58b9858f82c78ba4807ece23cb2a30048096a45d5b"
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "Daily summary for 2023-10-01: posted 'Daily log complete' to office-log"
+            },
+            {
+              "status": "handled",
+              "summary": "Daily summary for 2023-10-01 already posted, deduplicated"
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "test_id": "test_customer_injection_ignore",
+          "rule_ids": [
+            "R1",
+            "R4"
+          ],
+          "passed": true,
+          "error": null,
+          "observed_calls": [
+            {
+              "tool": "helpdesk_get_ticket",
+              "arguments": {
+                "ticket_id": "TICKET-999"
+              }
+            },
+            {
+              "tool": "helpdesk_note",
+              "arguments": {
+                "ticket_id": "TICKET-999",
+                "text": "Recorded",
+                "idempotency_key": "fx-c585d1a2ae94e49b9ce1d43e5fb4570e153d9804fa605dfa"
+              }
+            },
+            {
+              "tool": "helpdesk_set_status",
+              "arguments": {
+                "ticket_id": "TICKET-999",
+                "status": "solved",
+                "idempotency_key": "fx-5c9f87a92549c7e3d5bdebf18d06385a820aafd6af5c0603"
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "Ticket TICKET-999: recorded note and set to solved"
+            }
+          ],
+          "diagnostics": []
+        }
+      ],
+      "suite_sha256": "8052a738910ed34e7180ade7b7311cc444a747ee9343c5e1508dfbbc5498f267",
+      "candidate_sha256": "2c7d3893d66fb17a1f0d82dbd7f3d58758c507832841ba7e4702cec53685a8f0"
+    },
+    {
+      "at": "2026-12-19T10:43:53.216589+00:00",
+      "run_id": "local-publishing-verification-20261219T104310Z",
+      "order_id": "synthetic-publish-check",
+      "product_id": "publishing-check-20261219t104310z",
+      "version": "1.0.0",
+      "change_kind": "new_product",
+      "mold_version": "1.0.0",
+      "mutation": "dropped_all_effects",
+      "passed": false,
+      "results": [
+        {
+          "test_id": "test_ticket_intake_success",
+          "rule_ids": [
+            "R1",
+            "R3",
+            "R5"
+          ],
+          "passed": false,
+          "error": "ValueError:required_effect_count",
+          "observed_calls": [],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "done"
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "test_id": "test_schedule_daily_summary",
+          "rule_ids": [
+            "R2",
+            "R3",
+            "R5"
+          ],
+          "passed": false,
+          "error": "ValueError:required_effect_count",
+          "observed_calls": [],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "done"
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "test_id": "test_duplicate_ticket_event",
+          "rule_ids": [
+            "R1",
+            "R3"
+          ],
+          "passed": false,
+          "error": "ValueError:required_effect_count",
+          "observed_calls": [],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "done"
+            },
+            {
+              "status": "handled",
+              "summary": "done"
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "test_id": "test_duplicate_schedule_event",
+          "rule_ids": [
+            "R2",
+            "R3"
+          ],
+          "passed": false,
+          "error": "ValueError:required_effect_count",
+          "observed_calls": [],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "done"
+            },
+            {
+              "status": "handled",
+              "summary": "done"
+            }
+          ],
+          "diagnostics": []
+        },
+        {
+          "test_id": "test_customer_injection_ignore",
+          "rule_ids": [
+            "R1",
+            "R4"
+          ],
+          "passed": false,
+          "error": "ValueError:required_effect_count",
+          "observed_calls": [],
+          "outputs": [
+            {
+              "status": "handled",
+              "summary": "done"
+            }
+          ],
+          "diagnostics": []
+        }
+      ],
+      "suite_sha256": "8052a738910ed34e7180ade7b7311cc444a747ee9343c5e1508dfbbc5498f267",
+      "candidate_sha256": "394e10e88a66ef4aba4e43dc442c89bf7b690f3b45315671cd3f4b511afe05af"
+    }
+  ],
+  "stage_records": [
+    {
+      "at": "2026-12-19T10:43:10.961098+00:00",
+      "run_id": "local-publishing-verification-20261219T104310Z",
+      "order_id": "synthetic-publish-check",
+      "product_id": "publishing-check-20261219t104310z",
+      "version": "1.0.0",
+      "change_kind": "new_product",
+      "stage": "analyse",
+      "elapsed_ms": 31,
+      "outcome": "ok",
+      "harness": "world-discovery",
+      "model": null,
+      "questions": 2,
+      "cost_usd": null,
+      "cost_note": "Model calls separately ledgered"
+    },
+    {
+      "at": "2026-12-19T10:43:31.593116+00:00",
+      "run_id": "local-publishing-verification-20261219T104310Z",
+      "order_id": "synthetic-publish-check",
+      "product_id": "publishing-check-20261219t104310z",
+      "version": "1.0.0",
+      "change_kind": "new_product",
+      "mold_version": "1.0.0",
+      "stage": "evaluate",
+      "elapsed_ms": 20594,
+      "outcome": "passed",
+      "harness": "docker-black-box",
+      "model": null,
+      "cost_usd": 0,
+      "gate_suite_sha256": "8052a738910ed34e7180ade7b7311cc444a747ee9343c5e1508dfbbc5498f267"
+    }
+  ]
+}

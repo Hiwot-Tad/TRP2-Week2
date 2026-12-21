@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-19T09:11:03.978146+00:00",
+  "scope": "Offline mocked unit/regression tests only; no real model, Docker, Relay or service execution.",
+  "results": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_factory_validation.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_correction_limit_preserves_failures (test_factory_validation.ValidationTests.test_correction_limit_preserves_failures) ... ok\ntest_examiner_nested_wrong_type (test_factory_validation.ValidationTests.test_examiner_nested_wrong_type) ... ok\ntest_invalid_discovery_args_corrected_before_world_execution (test_factory_validation.ValidationTests.test_invalid_discovery_args_corrected_before_world_execution) ... ok\ntest_invalid_discovery_args_exhaust_before_questions (test_factory_validation.ValidationTests.test_invalid_discovery_args_exhaust_before_questions) ... ok\ntest_malformed_markdown_fence_is_structured_error (test_factory_validation.ValidationTests.test_malformed_markdown_fence_is_structured_error) ... ok\ntest_missing_field_corrected (test_factory_validation.ValidationTests.test_missing_field_corrected) ... ok\ntest_mold_default_boolean_not_string (test_factory_validation.ValidationTests.test_mold_default_boolean_not_string) ... ok\ntest_parse_failure_corrected_once (test_factory_validation.ValidationTests.test_parse_failure_corrected_once) ... ok\ntest_provider_error_not_retried_as_json (test_factory_validation.ValidationTests.test_provider_error_not_retried_as_json) ... ok\ntest_real_adapter_classifies_malformed_json_and_saves_receipt (test_factory_validation.ValidationTests.test_real_adapter_classifies_malformed_json_and_saves_receipt) ... ok\ntest_tool_args_required_and_type_checked (test_factory_validation.ValidationTests.test_tool_args_required_and_type_checked) ... ok\ntest_unknown_tool_rejected (test_factory_validation.ValidationTests.test_unknown_tool_rejected) ... ok\ntest_valid_output_one_call (test_factory_validation.ValidationTests.test_valid_output_one_call) ... ok\ntest_wrong_type_corrected (test_factory_validation.ValidationTests.test_wrong_type_corrected) ... ok\ntest_wrong_type_rejected (test_factory_validation.ValidationTests.test_wrong_type_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.314s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_factory_build_safety.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_all_escalation_app_cannot_pass_required_ordinary_effect (test_factory_build_safety.BuildSafetyTests.test_all_escalation_app_cannot_pass_required_ordinary_effect) ... ok\ntest_docstring_pass_handler_rejected (test_factory_build_safety.BuildSafetyTests.test_docstring_pass_handler_rejected) ... ok\ntest_empty_return_handler_rejected (test_factory_build_safety.BuildSafetyTests.test_empty_return_handler_rejected) ... ok\ntest_examiner_rejection_blocks_release (test_factory_build_safety.BuildSafetyTests.test_examiner_rejection_blocks_release) ... ok\ntest_executable_ellipsis_rejected (test_factory_build_safety.BuildSafetyTests.test_executable_ellipsis_rejected) ... ok\ntest_failed_candidate_preserves_live_and_never_notifies (test_factory_build_safety.BuildSafetyTests.test_failed_candidate_preserves_live_and_never_notifies) ... ok\ntest_harmless_comment_and_type_annotation_allowed (test_factory_build_safety.BuildSafetyTests.test_harmless_comment_and_type_annotation_allowed) ... ok\ntest_incompatible_handle_signature_rejected (test_factory_build_safety.BuildSafetyTests.test_incompatible_handle_signature_rejected) ... ok\ntest_legitimate_conditional_human_escalation_allowed (test_factory_build_safety.BuildSafetyTests.test_legitimate_conditional_human_escalation_allowed) ... ok\ntest_malformed_builder_repaired_inside_pipeline (test_factory_build_safety.BuildSafetyTests.test_malformed_builder_repaired_inside_pipeline) ... ok\ntest_missing_handler_rejected (test_factory_build_safety.BuildSafetyTests.test_missing_handler_rejected) ... ok\ntest_not_implemented_rejected (test_factory_build_safety.BuildSafetyTests.test_not_implemented_rejected) ... ok\ntest_notification_failure_keeps_checked_version_and_retry_does_not_rebuild (test_factory_build_safety.BuildSafetyTests.test_notification_failure_keeps_checked_version_and_retry_does_not_rebuild) ... ok\ntest_only_todo_handler_rejected (test_factory_build_safety.BuildSafetyTests.test_only_todo_handler_rejected) ... ok\ntest_pending_notification_never_rolls_back_newer_version (test_factory_build_safety.BuildSafetyTests.test_pending_notification_never_rolls_back_newer_version) ... ok\ntest_unfinished_candidate_never_reaches_exam_or_commit (test_factory_build_safety.BuildSafetyTests.test_unfinished_candidate_never_reaches_exam_or_commit) ... ok\ntest_valid_candidate_continues_existing_release_pipeline (test_factory_build_safety.BuildSafetyTests.test_valid_candidate_continues_existing_release_pipeline) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.742s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "output": "........................................................................................................................................\n----------------------------------------------------------------------\nRan 136 tests in 2.582s\n\nOK\n"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-19T09:27:07.749586+00:00",
+  "scope": "Offline synthetic-key HTTP mocks only; no provider requests.",
+  "results": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_factory_openrouter.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_authentication_and_payment_failures_do_not_fallback (test_factory_openrouter.OpenRouterTests.test_authentication_and_payment_failures_do_not_fallback) ... ok\ntest_backup_cannot_be_examiner (test_factory_openrouter.OpenRouterTests.test_backup_cannot_be_examiner) ... ok\ntest_backup_cannot_bypass_remaining_budget (test_factory_openrouter.OpenRouterTests.test_backup_cannot_bypass_remaining_budget) ... ok\ntest_bad_primary_json_uses_backup (test_factory_openrouter.OpenRouterTests.test_bad_primary_json_uses_backup) ... ok\ntest_both_invalid_outputs_remain_structured_failure (test_factory_openrouter.OpenRouterTests.test_both_invalid_outputs_remain_structured_failure) ... ok\ntest_budget_persists_across_orders_and_adapter_instances (test_factory_openrouter.OpenRouterTests.test_budget_persists_across_orders_and_adapter_instances) ... ok\ntest_config_allows_disabled_builder_but_not_paid_examiner (test_factory_openrouter.OpenRouterTests.test_config_allows_disabled_builder_but_not_paid_examiner) ... ok\ntest_disabled_spending_prevents_all_requests (test_factory_openrouter.OpenRouterTests.test_disabled_spending_prevents_all_requests) ... ok\ntest_invalid_price_ceiling_rejected (test_factory_openrouter.OpenRouterTests.test_invalid_price_ceiling_rejected) ... ok\ntest_per_order_call_cap_still_applies (test_factory_openrouter.OpenRouterTests.test_per_order_call_cap_still_applies) ... ok\ntest_primary_builder_and_json_price_filters (test_factory_openrouter.OpenRouterTests.test_primary_builder_and_json_price_filters) ... ok\ntest_reported_cost_over_reservation_halts_future_calls (test_factory_openrouter.OpenRouterTests.test_reported_cost_over_reservation_halts_future_calls) ... ok\ntest_shared_cap_blocks_before_request (test_factory_openrouter.OpenRouterTests.test_shared_cap_blocks_before_request) ... ok\ntest_timeout_uses_backup_retaining_reservation (test_factory_openrouter.OpenRouterTests.test_timeout_uses_backup_retaining_reservation) ... ok\ntest_unapproved_returned_model_rejected (test_factory_openrouter.OpenRouterTests.test_unapproved_returned_model_rejected) ... ok\ntest_unavailable_primary_uses_backup_and_logs_actual_model (test_factory_openrouter.OpenRouterTests.test_unavailable_primary_uses_backup_and_logs_actual_model) ... ok\ntest_unknown_cost_is_not_logged_as_zero (test_factory_openrouter.OpenRouterTests.test_unknown_cost_is_not_logged_as_zero) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.759s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "output": ".........................................................................................................................................................\n----------------------------------------------------------------------\nRan 153 tests in 3.780s\n\nOK\n"
+    }
+  ]
+}

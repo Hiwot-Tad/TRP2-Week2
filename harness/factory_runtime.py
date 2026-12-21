@@ -37,7 +37,8 @@ class Broker:
         tool=message["tool"];args=message.get("arguments",{})
         if tool in CONTROL_TOOLS or tool not in self.schemas:raise ValueError("tool_not_allowed")
         schema=self.schemas[tool]
-        jsonschema.validate(args,schema)
+        try:jsonschema.validate(args,schema)
+        except jsonschema.ValidationError:raise ValueError("invalid_tool_arguments") from None
         mutating=tool_is_mutating(tool,schema)
         if mutating:
             key=args.get("idempotency_key")

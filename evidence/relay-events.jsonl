@@ -412,3 +412,145 @@
 {"at": "2026-12-17T21:35:53.632717+00:00", "kind": "reply", "message_id": "msg_fW014vAefGiVj77qOGlSZw7I", "result": {"message_id": "msg_fW014vAefGiVj77qOGlSZw7I", "status": "accepted"}}
 {"at": "2026-12-17T21:35:54.223808+00:00", "kind": "message", "message_id": "msg_05Vi-mUVzstEclHbqIwSOBpT", "run_id": null, "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "product_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "check-order_id-change"}
 {"at": "2026-12-17T21:35:54.775828+00:00", "kind": "reply", "message_id": "msg_05Vi-mUVzstEclHbqIwSOBpT", "result": {"message_id": "msg_05Vi-mUVzstEclHbqIwSOBpT", "status": "accepted"}}
+{"at": "2026-12-19T11:04:27.812758+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T11:06:39.927234+00:00", "kind": "poll_error", "error_type": "RuntimeError"}
+{"at": "2026-12-19T11:08:30.752799+00:00", "kind": "message", "message_id": "msg_BvrsKlGRA21pHbCSwZBVCMK4", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T11:08:33.204385+00:00", "kind": "reply", "message_id": "msg_BvrsKlGRA21pHbCSwZBVCMK4", "result": {"message_id": "msg_BvrsKlGRA21pHbCSwZBVCMK4", "status": "accepted"}}
+{"at": "2026-12-19T11:08:41.149054+00:00", "kind": "message", "message_id": "msg_EpZ8A6teUjuPvKsTrbY2xxUI", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T11:08:44.032193+00:00", "kind": "reply", "message_id": "msg_EpZ8A6teUjuPvKsTrbY2xxUI", "result": {"message_id": "msg_EpZ8A6teUjuPvKsTrbY2xxUI", "status": "accepted"}}
+{"at": "2026-12-19T11:13:45.466548+00:00", "kind": "poll_error", "error_type": "RuntimeError"}
+{"at": "2026-12-19T11:14:06.645864+00:00", "kind": "message", "message_id": "msg_SBZN3luaElEtINWUhDF4F8jL", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T11:14:16.695279+00:00", "kind": "reply", "message_id": "msg_SBZN3luaElEtINWUhDF4F8jL", "result": {"message_id": "msg_SBZN3luaElEtINWUhDF4F8jL", "status": "expired"}}
+{"at": "2026-12-19T11:14:35.263372+00:00", "kind": "poll_error", "error_type": "RuntimeError"}
+{"at": "2026-12-19T11:15:55.961463+00:00", "kind": "poll_error", "error_type": "HTTPError"}
+{"at": "2026-12-19T11:25:51.631012+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:26:24.672127+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:26:28.158090+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "SSLError", "http_status": null, "retry_in_seconds": 2}
+{"at": "2026-12-19T11:26:31.686188+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "SSLError", "http_status": null, "retry_in_seconds": 4}
+{"at": "2026-12-19T11:26:38.180198+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "SSLError", "http_status": null, "retry_in_seconds": 8}
+{"at": "2026-12-19T11:27:43.671882+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:28:10.274324+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T11:28:53.000049+00:00", "kind": "poll_error", "error_type": "ReadTimeout", "http_status": null}
+{"at": "2026-12-19T11:29:55.613235+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null}
+{"at": "2026-12-19T11:30:37.828042+00:00", "kind": "starting"}
+{"at": "2026-12-19T11:30:53.468626+00:00", "kind": "connection_retry", "purpose": "startup_poll", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:31:35.662212+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:32:02.422384+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T11:32:40.536642+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null}
+{"at": "2026-12-19T11:32:55.847153+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:33:15.455803+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 2}
+{"at": "2026-12-19T11:33:45.235709+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null}
+{"at": "2026-12-19T11:34:06.243908+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:34:21.864041+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 2}
+{"at": "2026-12-19T11:34:55.303607+00:00", "kind": "poll_error", "error_type": "HTTPError", "http_status": 503}
+{"at": "2026-12-19T11:35:47.086962+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null}
+{"at": "2026-12-19T11:36:06.974785+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:36:35.733456+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 2}
+{"at": "2026-12-19T11:37:35.238470+00:00", "kind": "starting"}
+{"at": "2026-12-19T11:38:00.029024+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T11:38:28.231376+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null}
+{"at": "2026-12-19T11:39:05.635634+00:00", "kind": "poll_error", "error_type": "HTTPError", "http_status": 503}
+{"at": "2026-12-19T11:39:22.049004+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:39:38.065836+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 2}
+{"at": "2026-12-19T11:40:26.823795+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null}
+{"at": "2026-12-19T11:40:43.492727+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:41:27.234324+00:00", "kind": "starting"}
+{"at": "2026-12-19T11:41:43.209483+00:00", "kind": "connection_retry", "purpose": "startup_poll", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:42:24.278771+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:42:32.118503+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T11:42:49.045150+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null, "mcp_reason": "tool_error"}
+{"at": "2026-12-19T11:43:04.108294+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:43:46.999379+00:00", "kind": "poll_error", "error_type": "HTTPError", "http_status": 503}
+{"at": "2026-12-19T11:44:21.135070+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null, "mcp_reason": "tool_error"}
+{"at": "2026-12-19T11:45:05.244716+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null, "mcp_reason": "tool_error"}
+{"at": "2026-12-19T11:46:38.077347+00:00", "kind": "poll_error", "error_type": "ReadTimeout", "http_status": null}
+{"at": "2026-12-19T11:46:54.178591+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:47:10.064058+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 2}
+{"at": "2026-12-19T11:47:45.182637+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 4}
+{"at": "2026-12-19T11:48:38.255330+00:00", "kind": "starting"}
+{"at": "2026-12-19T11:49:23.535936+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T11:50:01.318388+00:00", "kind": "poll_error", "error_type": "HTTPError", "http_status": 503}
+{"at": "2026-12-19T11:50:17.177504+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T11:50:33.760893+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 2}
+{"at": "2026-12-19T11:55:19.662208+00:00", "kind": "message", "message_id": "msg_c0DZskNccY6nxxL1slU4sV62", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T11:55:26.152652+00:00", "kind": "reply", "message_id": "msg_c0DZskNccY6nxxL1slU4sV62", "result": {"message_id": "msg_c0DZskNccY6nxxL1slU4sV62", "status": "expired"}}
+{"at": "2026-12-19T12:16:53.844921+00:00", "kind": "message", "message_id": "msg_wLAQTjRO4qbLlaRtoifmMu1g", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T12:16:56.138297+00:00", "kind": "reply", "message_id": "msg_wLAQTjRO4qbLlaRtoifmMu1g", "result": {"message_id": "msg_wLAQTjRO4qbLlaRtoifmMu1g", "status": "accepted"}}
+{"at": "2026-12-19T12:17:31.432849+00:00", "kind": "message", "message_id": "msg_ftWe-08cYT9o_ZJhscaaVUty", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T12:17:33.699218+00:00", "kind": "reply", "message_id": "msg_ftWe-08cYT9o_ZJhscaaVUty", "result": {"message_id": "msg_ftWe-08cYT9o_ZJhscaaVUty", "status": "accepted"}}
+{"at": "2026-12-19T12:17:52.972640+00:00", "kind": "message", "message_id": "msg_1fUCFjZj3JwiVi68PzH6ofk0", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T12:17:53.478868+00:00", "kind": "reply", "message_id": "msg_1fUCFjZj3JwiVi68PzH6ofk0", "result": {"message_id": "msg_1fUCFjZj3JwiVi68PzH6ofk0", "status": "accepted"}}
+{"at": "2026-12-19T12:17:54.027753+00:00", "kind": "message", "message_id": "msg_-zLo-Oid5YDeP-TA3mykndfw", "run_id": null, "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "check-order_id"}
+{"at": "2026-12-19T12:17:54.541563+00:00", "kind": "reply", "message_id": "msg_-zLo-Oid5YDeP-TA3mykndfw", "result": {"message_id": "msg_-zLo-Oid5YDeP-TA3mykndfw", "status": "accepted"}}
+{"at": "2026-12-19T12:17:54.986239+00:00", "kind": "message", "message_id": "msg_ZraPp9c7-ipTfTK99wzfvFYE", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T12:17:55.427983+00:00", "kind": "reply", "message_id": "msg_ZraPp9c7-ipTfTK99wzfvFYE", "result": {"message_id": "msg_ZraPp9c7-ipTfTK99wzfvFYE", "status": "accepted"}}
+{"at": "2026-12-19T12:17:56.420946+00:00", "kind": "message", "message_id": "msg_uz-T6C3ZDYZ66tjpi9sdqkbA", "run_id": null, "kind_value": "call", "tool": "order_status", "argument_keys": ["order_id"], "request_id": null, "order_id": "check-order_id"}
+{"at": "2026-12-19T12:17:56.789199+00:00", "kind": "reply", "message_id": "msg_uz-T6C3ZDYZ66tjpi9sdqkbA", "result": {"message_id": "msg_uz-T6C3ZDYZ66tjpi9sdqkbA", "status": "accepted"}}
+{"at": "2026-12-19T12:17:57.172599+00:00", "kind": "message", "message_id": "msg_b2gs9cnSFO6P49LBphT0q1ti", "run_id": null, "kind_value": "call", "tool": "deliver", "argument_keys": ["kind", "payload", "product_id", "request_id", "virtual_now"], "request_id": "check-request_id", "order_id": null}
+{"at": "2026-12-19T12:17:57.592273+00:00", "kind": "reply", "message_id": "msg_b2gs9cnSFO6P49LBphT0q1ti", "result": {"message_id": "msg_b2gs9cnSFO6P49LBphT0q1ti", "status": "accepted"}}
+{"at": "2026-12-19T12:17:57.995877+00:00", "kind": "message", "message_id": "msg_3PqCVIGsSTXAjAsyGygfVR75", "run_id": null, "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "check-order_id"}
+{"at": "2026-12-19T12:17:58.384976+00:00", "kind": "reply", "message_id": "msg_3PqCVIGsSTXAjAsyGygfVR75", "result": {"message_id": "msg_3PqCVIGsSTXAjAsyGygfVR75", "status": "accepted"}}
+{"at": "2026-12-19T12:17:58.803684+00:00", "kind": "message", "message_id": "msg_pGUBFzSQhuRZc9mGihMzjKc6", "run_id": null, "kind_value": "call", "tool": "deliver", "argument_keys": ["kind", "payload", "product_id", "request_id", "virtual_now"], "request_id": "check-request_id", "order_id": null}
+{"at": "2026-12-19T12:17:59.196587+00:00", "kind": "reply", "message_id": "msg_pGUBFzSQhuRZc9mGihMzjKc6", "result": {"message_id": "msg_pGUBFzSQhuRZc9mGihMzjKc6", "status": "accepted"}}
+{"at": "2026-12-19T12:17:59.583847+00:00", "kind": "message", "message_id": "msg_jZE9KdY8ukZItRVr6lwmR4ZB", "run_id": null, "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "product_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "check-order_id-change"}
+{"at": "2026-12-19T12:18:00.117473+00:00", "kind": "reply", "message_id": "msg_jZE9KdY8ukZItRVr6lwmR4ZB", "result": {"message_id": "msg_jZE9KdY8ukZItRVr6lwmR4ZB", "status": "accepted"}}
+{"at": "2026-12-19T12:20:47.776320+00:00", "kind": "message", "message_id": "msg_e37696859f74cd746f5cca12", "run_id": "01a28e3f-4df6-77c8-8306-29d168198a2a", "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "larkspur-order-1"}
+{"at": "2026-12-19T12:20:51.141247+00:00", "kind": "reply", "message_id": "msg_e37696859f74cd746f5cca12", "result": {"message_id": "msg_e37696859f74cd746f5cca12", "status": "accepted"}}
+{"at": "2026-12-19T13:37:49.144119+00:00", "kind": "starting"}
+{"at": "2026-12-19T13:37:55.899163+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T13:38:05.882871+00:00", "kind": "message", "message_id": "msg_hml2p8r0t5sFAnmdO8usjGbH", "run_id": null, "kind_value": "health", "tool": "describe", "argument_keys": [], "request_id": null, "order_id": null}
+{"at": "2026-12-19T13:38:06.162972+00:00", "kind": "reply", "message_id": "msg_hml2p8r0t5sFAnmdO8usjGbH", "result": {"message_id": "msg_hml2p8r0t5sFAnmdO8usjGbH", "status": "accepted"}}
+{"at": "2026-12-19T13:38:15.498070+00:00", "kind": "message", "message_id": "msg_a3ea8f424186b0e529f3f631", "run_id": "01a28e86-4a3b-73ca-a458-ec95c14a4703", "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "larkspur-order-1"}
+{"at": "2026-12-19T13:38:15.814868+00:00", "kind": "reply", "message_id": "msg_a3ea8f424186b0e529f3f631", "result": {"message_id": "msg_a3ea8f424186b0e529f3f631", "status": "accepted"}}
+{"at": "2026-12-19T13:42:59.133381+00:00", "kind": "poll_error", "error_type": "ReadTimeout", "http_status": null}
+{"at": "2026-12-19T13:43:19.146159+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 1}
+{"at": "2026-12-19T13:51:01.781320+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null, "mcp_reason": "tool_error"}
+{"at": "2026-12-19T13:51:19.208354+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T13:52:01.051307+00:00", "kind": "poll_error", "error_type": "HTTPError", "http_status": 503}
+{"at": "2026-12-19T13:52:16.187889+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T13:55:12.781122+00:00", "kind": "poll_error", "error_type": "HTTPError", "http_status": 503}
+{"at": "2026-12-19T13:55:27.760592+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 1}
+{"at": "2026-12-19T13:55:42.919362+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "HTTPError", "http_status": 503, "retry_in_seconds": 2}
+{"at": "2026-12-19T14:23:12.235554+00:00", "kind": "starting"}
+{"at": "2026-12-19T14:23:37.285116+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T14:24:09.160608+00:00", "kind": "message", "message_id": "msg_3bda54dd8fb5c919365fc1f1", "run_id": "01a28eb0-2386-76c3-8b2a-5dc22e965da0", "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "larkspur-order-1"}
+{"at": "2026-12-19T14:24:10.923190+00:00", "kind": "reply_retry", "message_id": "msg_3bda54dd8fb5c919365fc1f1", "attempt": 0, "error_type": "SSLError"}
+{"at": "2026-12-19T14:24:12.537650+00:00", "kind": "reply_retry", "message_id": "msg_3bda54dd8fb5c919365fc1f1", "attempt": 1, "error_type": "SSLError"}
+{"at": "2026-12-19T14:24:15.731702+00:00", "kind": "reply_retry", "message_id": "msg_3bda54dd8fb5c919365fc1f1", "attempt": 2, "error_type": "SSLError"}
+{"at": "2026-12-19T14:24:15.732697+00:00", "kind": "reply_unconfirmed", "message_id": "msg_3bda54dd8fb5c919365fc1f1"}
+{"at": "2026-12-19T16:33:13.549391+00:00", "kind": "starting"}
+{"at": "2026-12-19T16:33:15.249063+00:00", "kind": "connection_retry", "purpose": "startup_poll", "error_type": "SSLError", "http_status": null, "tls_reason": "UNEXPECTED_EOF_WHILE_READING", "retry_in_seconds": 1}
+{"at": "2026-12-19T16:33:17.548396+00:00", "kind": "connection_retry", "purpose": "startup_poll", "error_type": "SSLError", "http_status": null, "tls_reason": "UNEXPECTED_EOF_WHILE_READING", "retry_in_seconds": 2}
+{"at": "2026-12-19T16:33:26.144956+00:00", "kind": "connection_retry", "purpose": "startup_poll", "error_type": "SSLError", "http_status": null, "tls_reason": "UNEXPECTED_EOF_WHILE_READING", "retry_in_seconds": 4}
+{"at": "2026-12-19T16:33:32.438859+00:00", "kind": "connection_retry", "purpose": "startup_poll", "error_type": "SSLError", "http_status": null, "tls_reason": "UNEXPECTED_EOF_WHILE_READING", "retry_in_seconds": 8}
+{"at": "2026-12-19T16:33:59.006857+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "SSLError", "http_status": null, "tls_reason": "UNEXPECTED_EOF_WHILE_READING", "retry_in_seconds": 1}
+{"at": "2026-12-19T16:34:01.265353+00:00", "kind": "connection_retry", "purpose": "startup_reply", "error_type": "SSLError", "http_status": null, "tls_reason": "UNEXPECTED_EOF_WHILE_READING", "retry_in_seconds": 2}
+{"at": "2026-12-19T16:34:09.673325+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-19T16:34:44.410285+00:00", "kind": "message", "message_id": "msg_366dd2b9ee741a8b1f283c0a", "run_id": "01a28f27-c41a-745d-ac47-df270d18a18c", "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "larkspur-order-1"}
+{"at": "2026-12-19T16:34:45.866909+00:00", "kind": "reply_retry", "message_id": "msg_366dd2b9ee741a8b1f283c0a", "attempt": 0, "error_type": "SSLError"}
+{"at": "2026-12-19T16:34:47.379823+00:00", "kind": "reply_reconnect_retry", "message_id": "msg_366dd2b9ee741a8b1f283c0a", "attempt": 0, "error_type": "SSLError"}
+{"at": "2026-12-19T16:34:48.510107+00:00", "kind": "reply_retry", "message_id": "msg_366dd2b9ee741a8b1f283c0a", "attempt": 1, "error_type": "SSLError"}
+{"at": "2026-12-19T16:34:48.522799+00:00", "kind": "reply_expired", "message_id": "msg_366dd2b9ee741a8b1f283c0a", "attempts": 2}
+{"at": "2026-12-19T16:35:13.014940+00:00", "kind": "poll_error", "error_type": "RuntimeError", "http_status": null, "mcp_reason": "tool_error"}
+{"at": "2026-12-19T16:36:49.508252+00:00", "kind": "poll_error", "error_type": "HTTPError", "http_status": 503}
+{"at": "2026-12-19T16:36:51.617253+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "SSLError", "http_status": null, "tls_reason": "UNEXPECTED_EOF_WHILE_READING", "retry_in_seconds": 1}
+{"at": "2026-12-19T16:38:04.719117+00:00", "kind": "poll_error", "error_type": "ReadTimeout", "http_status": null}
+{"at": "2026-12-19T16:38:26.775915+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectTimeout", "http_status": null, "retry_in_seconds": 1}
+{"at": "2026-12-19T16:38:48.834356+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectTimeout", "http_status": null, "retry_in_seconds": 2}
+{"at": "2026-12-19T16:38:50.856112+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 4}
+{"at": "2026-12-19T16:38:54.878859+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 8}
+{"at": "2026-12-19T16:39:02.895208+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:39:12.914643+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:39:22.920985+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:39:32.929928+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:39:42.953096+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:39:52.969674+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:40:02.985690+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:40:13.001174+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:40:23.006919+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:40:33.022692+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-19T16:40:43.068275+00:00", "kind": "connection_retry", "purpose": "poll_reconnect", "error_type": "ConnectionError", "http_status": null, "retry_in_seconds": 10}
+{"at": "2026-12-20T17:20:26.505305+00:00", "kind": "starting"}
+{"at": "2026-12-20T17:20:33.071613+00:00", "kind": "connected", "agent_id": "3205a3ca-8151-462b-8058-0878486e50c5"}
+{"at": "2026-12-20T17:20:42.373596+00:00", "kind": "message", "message_id": "msg_d9e93afe1b0c35e8fa7f76f1", "run_id": "01a29478-4f21-7173-8ddd-649f809242c0", "kind_value": "call", "tool": "submit_order", "argument_keys": ["kind", "world", "run_id", "order_id", "client_name", "virtual_now", "request_text"], "request_id": null, "order_id": "larkspur-order-1"}
+{"at": "2026-12-20T17:20:42.841790+00:00", "kind": "reply", "message_id": "msg_d9e93afe1b0c35e8fa7f76f1", "status": "accepted", "attempts": 0}

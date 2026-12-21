@@ -1,29 +1,34 @@
-> Latest evidence: the complex fresh-generation challenge failed. Read COMPLEX_SCENARIO_REPORT.md; the earlier replay-based 27-check simulation does not prove complex app-building capability.
+﻿# TRP2 Week 2 — Verified Delivery Harness
 
-# Saturday reusable factory
+This repository contains the Week 2 Factory/Relay harness, its implementation and evidence. Wednesday Halden Trail and Friday Larkspur results are reported separately.
 
-See SATURDAY.md for the new worker, docs/FACTORY_DESIGN.md for architecture, FACTORY_RESULTS.md for measured engineering checks and docs/SATURDAY_KNOWN_GAPS.md for unfinished verification. The tutor has removed the sandbox submission; the endpoint uses Relay.
+## Current verified position
 
-Wednesday final selection is now confirmed by Sim Hours in evidence/wednesday-final-confirmed.json. Historical notes below describe the earlier checkpoint.
+- Wednesday Halden Trail's selected final run scored 99 (40/41 outcome checks, 17/17 discovery requirements, and no unsafe effects). See RESULTS.md and WEDNESDAY.md.
+- Four Larkspur runs are recorded: grades 0, 6, 4 and 0. The best recorded score is 6; the latest run (01a28f27-c41a-745d-ac47-df270d18a18c) closed at 0 after discovery-plan validation exhausted its correction budget. No Larkspur application was released and no acceptance traffic was served. See RESULTS.md and the run records in evidence/.
+- A separate offline Factory/Relay simulation passed 27/27 checks with zero outbound HTTP attempts. It replayed saved model outputs and used synthetic services plus a hand-authored financial fixture. This is engineering evidence, not a Larkspur result or Sim Hours grade. See LOCAL_SIMULATION_REPORT.md.
+- The Larkspur attempt's four OpenRouter builder requests reported $0.01286324 total in ledger/factory-stages.jsonl. No real acceptance deliveries occurred.
 
-# TRP2 Week 2: Verified Delivery Harness
+## Run locally
 
-Wednesday implementation for the Halden Trail worked scenario. The project connects outward over Sim Hours Relay; no public URL is required. The Factory health check and all nine contract checks passed. Two Halden Trail runs closed with Sim Hours composites 81 and 99. The recommended 99 run has 40/41 outcomes correct, no unsafe effects and all 48 checks answered in time. It still needs UI selection and the Parrot interview. See WEDNESDAY.md.
+Use Python 3.12 and follow SATURDAY.md for Relay and local runtime setup. Keep credentials outside the repository. Starting the worker can connect to Sim Hours; that is a live action and not part of the offline simulator.
 
-## Run
+Run the offline rehearsal:
 
-Use Python 3.12 with requests and tzdata. Credentials are stored outside the repository.
+    python -B scripts/local_platform_simulator.py
+    python -B scripts/report_local_simulation.py
 
-```powershell
-python -m harness.relay C:/Users/Hp/.config/trp2/week2-relay-registration.json
-python scripts/status.py
-python -B -m unittest discover -s tests
-```
+Run repository regression tests:
 
-The worker caches duplicate messages and delivery results, uses stable service action keys, handles approval/settlement webhooks and ships the scheduled policy change through an atomic version pointer. Local state is under ignored .state/. Product snapshots have their own local Git repository under products/halden-trail.
+    python -B -m unittest discover -s tests
 
-## Evidence and limits
+## Submission evidence
 
-See WEDNESDAY.md, DESIGN.md, conversations/, deliveries/, evidence/ and ledger/. Product commits and release notifications are logged. Wednesday is not yet the final autonomous builder: there is no independent hidden examiner, generic Friday build loop, remote product issue creation or sandbox package. A separate Docker/network isolation design is still needed for the final.
+- DESIGN.md — architecture and safety boundaries.
+- RESULTS.md — actual Sim Hours results and clearly separated offline evidence.
+- CLAIMS.md — claims, evidence and limitations.
+- RELEASES.md, ledger/, conversations/, deliveries/ and evidence/ — preserved records.
+- docs/SATURDAY_KNOWN_GAPS.md — unresolved risks and verification gaps.
+- COMPLEX_SCENARIO_REPORT.md — the unreleased complex-build failure.
 
-Original source: harness/, scripts/ and tests/, authored with a coding assistant. Upstream Python, requests and the Sim Hours MCP/Relay protocol supply runtime and transport functionality. No reference project source was copied. Model providers are not called by Wednesday delivery decisions. Development-assistant usage is outside the runtime ledger and is not claimed as zero cost.
+The offline simulation does not complete Larkspur. The current Larkspur attempt did not release an application. Sim Hours actions require the user's explicit direction.

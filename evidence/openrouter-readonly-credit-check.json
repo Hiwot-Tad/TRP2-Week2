@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-19T10:17:20.363094+00:00",
+  "scope": "Read-only key metadata and account balance; no model call",
+  "key_loaded": true,
+  "harness_paid_enabled": false,
+  "harness_cap_usd": 0,
+  "key_http_status": 200,
+  "key_valid": true,
+  "is_free_tier": false,
+  "limit": 3,
+  "limit_remaining": 3,
+  "limit_reset": "weekly",
+  "usage": 0,
+  "expires_at": null,
+  "effective_remaining_usd": 3,
+  "credits_http_status": 403
+}

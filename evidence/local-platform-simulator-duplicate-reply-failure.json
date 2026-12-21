@@ -1,0 +1,80 @@
+{
+  "passed": false,
+  "error_type": "TimeoutError",
+  "error": "offline delivery unanswered",
+  "checks": [
+    {
+      "check": "describe_contract_v1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "order_accepted_within_10_seconds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_order_same_acceptance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "discovery_gate_and_initial_release_complete",
+      "passed": true,
+      "detail": "Healthy checked release is live"
+    },
+    {
+      "check": "release_callback_product_matches",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "order_status_release_is_string",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "delivery_served_by_initial_version",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed_checks": 7,
+  "total_checks": 7,
+  "network_attempts": 0,
+  "working_artifacts": "C:\\Users\\Hp\\TRP2-Week2\\.state\\platform-simulator\\1797696009",
+  "observed_effects": [
+    {
+      "run": "offline-office-1797696009",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "FIRST",
+        "text": "Recorded",
+        "idempotency_key": "fx-4bd9ad2e98e91d4e5252e3555abb2afd52d4693dbf9242db"
+      }
+    },
+    {
+      "run": "offline-office-1797696009",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "FIRST",
+        "status": "solved",
+        "idempotency_key": "fx-5c31ce66c3f95839c11a61dc748e31c4fc4e552d19f7132c"
+      }
+    }
+  ],
+  "release_callbacks": [
+    {
+      "order_id": "new-office",
+      "release": {
+        "product_id": "halden-3b174293e1df",
+        "version": "1.0.0",
+        "commit_sha": "4d6b8dc6babb6b8acf11d65a70a59f76e81d1d78"
+      }
+    }
+  ],
+  "fixtures": "tests/fixtures/offline_platform",
+  "scope": "Offline platform/Relay simulation with replayed prior model outputs. Financial workflow is a hand-authored fixture. No Sim Hours/provider access; not an official contract result or grade."
+}

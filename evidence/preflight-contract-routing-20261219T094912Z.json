@@ -1,0 +1,6 @@
+{
+  "scope": "Three extra in-memory tests of four-department interview fallback and exact event forwarding. Synthetic responses only, not generated Larkspur business logic.",
+  "tests_run": 3,
+  "passed": true,
+  "output": "test_approval_and_settlement_envelopes_preserve_contract (__main__.OfflineContractChecks.test_approval_and_settlement_envelopes_preserve_contract) ... ok\ntest_four_departments_all_interviewed_with_unicode (__main__.OfflineContractChecks.test_four_departments_all_interviewed_with_unicode) ... ok\ntest_packing_report_exact_kind_payload_and_duplicate_forwarding (__main__.OfflineContractChecks.test_packing_report_exact_kind_payload_and_duplicate_forwarding) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.324s\n\nOK\n"
+}

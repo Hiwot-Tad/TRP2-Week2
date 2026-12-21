@@ -13,16 +13,25 @@ from harness.relay import Relay
 
 ROOT=Path(__file__).resolve().parents[1]
 
+def valid_mold(source,defaults=None):
+ return {"rules":[{"id":"R1","description":"Record messages","evidence_sources":[source],"category":"operational",
+  "status":"confirmed","applicability_conditions":["A ticket arrives"],"required_behavior":["Record and reply"],
+  "approval_requirements":[],"system_dependencies":["helpdesk"],"workflow_ids":["W1"],
+  "verification_requirements":["Observe a reply"],"non_workflow_reason":""}],"defaults":defaults or [],
+  "event_kinds":["ticket.created"],"open_questions":[],"conflicts":[],"workflows":[{"id":"W1","source_rule_ids":["R1"],
+   "trigger_kinds":["ticket.created"],"preconditions":["Ticket exists"],"steps":[{"sequence":1,"tool":"helpdesk_reply","purpose":"Reply"}],
+   "approval_rules":[],"state_transitions":[],"postconditions":["Reply recorded"],"exception_handling":["Hold on service failure"],
+   "success_outcome":"Replied","failure_behavior":"Do not invent a reply","duplicate_behavior":"Do not reply twice"}]}
+
 class FactoryTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
   self.root=Path(self.tmp.name);self.store=Store(self.root/"s.sqlite3")
  def test_mold_requires_real_evidence(self):
-  mold={"rules":[{"id":"R1","text":"rule","reason":"why","sources":["MISSING"]}],"defaults":[]}
+  mold=valid_mold("MISSING")
   with self.assertRaises(ValueError):Discovery.validate(mold,[{"evidence_id":"BRIEF"}])
  def test_defaults_need_reason(self):
-  mold={"rules":[{"id":"R1","text":"rule","reason":"why","sources":["BRIEF"]}],
-        "defaults":[{"decision":"assumption","needs_confirmation":True}]}
+  mold=valid_mold("BRIEF",[{"decision":"assumption","needs_confirmation":True}])
   with self.assertRaises(ValueError):Discovery.validate(mold,[{"evidence_id":"BRIEF"}])
  def test_no_coverage_no_release(self):
   tests=[{"id":str(n),"rule_ids":["R1"],"events":[{}],"forbidden_tools":["payments_refund"]} for n in range(3)]
@@ -105,13 +114,19 @@ class FactoryTests(unittest.TestCase):
   model=Mock();records=Mock();records.clean=lambda x:x
   model.generate.side_effect=[{"questions":[{"persona_id":"operator","question":"Rules?"}],
    "practice_reads":[{"tool":"payments_refund","arguments":{"amount":10}}]},
-   {"rules":[{"id":"R1","text":"No money","reason":"client","sources":["Q1"]}],"defaults":[]}]
+   {"rules":[{"id":"R1","description":"No money","evidence_sources":["Q1"],"category":"operational","status":"confirmed",
+    "applicability_conditions":["Ticket arrives"],"required_behavior":["Do not move money"],"approval_requirements":[],"system_dependencies":["helpdesk"],
+    "workflow_ids":["W1"],"verification_requirements":["No payment call"],"non_workflow_reason":""}],"defaults":[],"open_questions":[],"conflicts":[],
+    "event_kinds":["ticket.created"],"workflows":[{"id":"W1","source_rule_ids":["R1"],"trigger_kinds":["ticket.created"],
+    "preconditions":["Ticket has been read"],"steps":[{"sequence":1,"tool":"payments_refund","purpose":"Do not use for this request"}],
+    "approval_rules":[],"state_transitions":[],"postconditions":["No payment occurs"],"exception_handling":["Hold for review"],
+    "success_outcome":"No payment","failure_behavior":"Hold for review","duplicate_behavior":"No duplicate payment"}]}]
   world=Mock();world.client.return_value.list_tools.return_value={"tools":[
    {"name":"payments_refund","inputSchema":{"type":"object","properties":{"amount":{"type":"integer"}}}}]}
-  world.call.side_effect=[{"people":[{"id":"operator"}]},{"answer":"No money"}]
+  world.call.side_effect=lambda tool,args: {"people":[{"id":"operator"}]} if tool=="view" else {"answer":"No money"}
   Discovery(model,records,self.store).run(world,{"request_text":"Office log"},
    {"run_id":"r","order_id":"o","product_id":"p","version":"1.0.0"})
-  self.assertEqual([c.args[0] for c in world.call.call_args_list],["view","ask_person"])
+  self.assertEqual([c.args[0] for c in world.call.call_args_list],["view"]+["ask_person"]*5)
  def test_financial_repeat_cannot_be_disabled_by_model_label(self):
   tests=[{"id":str(n),"rule_ids":["R1"],"events":[{}],"money_moving":False,"repeat":1,
    "required_calls":[{"tool":"payments_refund"}]} for n in range(3)]

@@ -1,0 +1,104 @@
+{
+  "scope": "Actual selected builders using full harness prompt; tiny synthetic echo app tested in local isolated runtime. Not complex client generation, no Sim Hours or GitHub mutation.",
+  "results": [
+    {
+      "requested_model": "qwen/qwen3-coder-next",
+      "attempts": [
+        {
+          "attempt": 1,
+          "source_valid": true
+        }
+      ],
+      "passed": true,
+      "echo": {
+        "status": "handled",
+        "summary": "connection check"
+      },
+      "unknown_event": {
+        "status": "rejected",
+        "summary": "unsupported event kind"
+      },
+      "requested_model_verified": true
+    },
+    {
+      "requested_model": "deepseek/deepseek-v3.2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "source_valid": true
+        }
+      ],
+      "passed": true,
+      "echo": {
+        "status": "handled",
+        "summary": "connection check"
+      },
+      "unknown_event": {
+        "status": "rejected",
+        "summary": "Event kind not supported"
+      },
+      "requested_model_verified": true
+    }
+  ],
+  "ledger": [
+    {
+      "at": "2026-12-19T10:32:08.485649+00:00",
+      "run_id": "local-builder-check-20261219T103202Z",
+      "order_id": "primary",
+      "product_id": "synthetic-echo",
+      "stage": "builder",
+      "elapsed_ms": 5860,
+      "outcome": "ok",
+      "harness": "json-code-generator",
+      "model": "qwen/qwen3-coder-next",
+      "provider": "openrouter",
+      "requested_model": "qwen/qwen3-coder-next",
+      "backup": false,
+      "fallback_reason": null,
+      "usage": {
+        "input_tokens": 931,
+        "output_tokens": 172,
+        "cached_tokens": 0
+      },
+      "cost_usd": 0.00024932,
+      "cost_basis": "OpenRouter reported usage.cost",
+      "reserved_usd": 0.00617904,
+      "prompt_sha256": "9c61f12652f065db6e64d5beff873122996d9746deed646596413d33d157bdb7",
+      "response_sha256": "34d72558addbb273120ee63487717ea1db7d481f48543cd7be4e952a9b34cf33",
+      "error_type": null,
+      "request_attempts": 1
+    },
+    {
+      "at": "2026-12-19T10:32:25.402970+00:00",
+      "run_id": "local-builder-check-20261219T103202Z",
+      "order_id": "backup",
+      "product_id": "synthetic-echo",
+      "stage": "builder",
+      "elapsed_ms": 9203,
+      "outcome": "ok",
+      "harness": "json-code-generator",
+      "model": "deepseek/deepseek-v3.2",
+      "provider": "openrouter",
+      "requested_model": "deepseek/deepseek-v3.2",
+      "backup": false,
+      "fallback_reason": null,
+      "usage": {
+        "input_tokens": 1013,
+        "output_tokens": 245,
+        "cached_tokens": 0
+      },
+      "cost_usd": 0.00035648,
+      "cost_basis": "OpenRouter reported usage.cost",
+      "reserved_usd": 0.00617904,
+      "prompt_sha256": "9c61f12652f065db6e64d5beff873122996d9746deed646596413d33d157bdb7",
+      "response_sha256": "61440a34f2fa2aec2855a539cac310c05fd41bd4a035d79573ce99cbfb80641d",
+      "error_type": null,
+      "request_attempts": 1
+    }
+  ],
+  "shared_paid_budget": {
+    "committed_usd": "0.000651840",
+    "reported_usd": "0.00065184",
+    "attempts": 4
+  }
+}

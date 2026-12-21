@@ -1,0 +1,27 @@
+{
+  "scope": "Offline synthetic runtime/transport/examiner checks; original evidence preserved. No provider calls or Sim Hours.",
+  "artifacts": "C:\\Users\\Hp\\TRP2-Week2\\.state\\preflight\\20261219T094451Z",
+  "results": [
+    {
+      "script": "local_platform_simulator.py",
+      "exit_code": true,
+      "error": null,
+      "elapsed_seconds": 146.66,
+      "log": "evidence\\preflight-20261219T094451Z-local_platform_simulator.log"
+    },
+    {
+      "script": "factory_isolation_smoke.py",
+      "exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 52.72,
+      "log": "evidence\\preflight-20261219T094451Z-factory_isolation_smoke.log"
+    },
+    {
+      "script": "factory_financial_smoke.py",
+      "exit_code": 0,
+      "error": null,
+      "elapsed_seconds": 113.8,
+      "log": "evidence\\preflight-20261219T094451Z-factory_financial_smoke.log"
+    }
+  ]
+}

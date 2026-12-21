@@ -1,0 +1,26 @@
+{
+  "scope": "Actual harness publishing methods retry for the same previously gated synthetic product; no models or Sim Hours.",
+  "product_id": "publishing-check-20261219t104310z",
+  "passed": false,
+  "error_type": "ValueError",
+  "error": "GitHub product creation failed",
+  "github_requests": [
+    {
+      "method": "GET",
+      "url": "https://api.github.com/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/Robseeeee/trp2-product-publishing-check-20261219t104310z",
+      "status": 404,
+      "message": "Not Found"
+    },
+    {
+      "method": "POST",
+      "url": "https://api.github.com/user/repos",
+      "status": 403,
+      "message": "Resource not accessible by personal access token"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Render the actual offline simulator result without inventing a grade."""
+﻿"""Render the actual offline simulator result without inventing a grade."""
 import json
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
@@ -31,8 +31,8 @@ lines += ["","## Network and credentials","",
 "- Actual provider quota/availability and fresh build quality on an unfamiliar request.",
 "- Friday's real rules, tools, outcomes and traffic volume.",
 "- General crash recovery, arbitrary reordered events and broader concurrent load.",
-"- Remote product repository/issue publication, still awaiting authorization.",
+"- A product repository publication tied to a successful Larkspur release; the synthetic publishing path was separately verified.",
 "",
-"The next official check requires explicit user permission. Do not connect to Sim Hours or submit anything automatically.",""]
+"The recorded Larkspur attempt failed before release. Any new Sim Hours run or check requires the user's explicit direction.",""]
 (root/"LOCAL_SIMULATION_REPORT.md").write_text("\n".join(lines),encoding="utf-8")
 print("Saved LOCAL_SIMULATION_REPORT.md from actual result data")

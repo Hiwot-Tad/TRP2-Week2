@@ -1,0 +1,5 @@
+{"at": "2026-12-19T12:21:46.022220+00:00", "run_id": "01a28e3f-4df6-77c8-8306-29d168198a2a", "order_id": "larkspur-order-1", "error_type": "ValidationError", "code": "discovery_plan:correction_limit:tool_arguments:policy_read:$:required:page_id"}
+{"at": "2026-12-19T13:42:13.558988+00:00", "run_id": "01a28e86-4a3b-73ca-a458-ec95c14a4703", "order_id": "larkspur-order-1", "error_type": "ValueError", "code": "independent_gate_failed_after_repair_budget"}
+{"at": "2026-12-19T14:27:21.517179+00:00", "run_id": "01a28eb0-2386-76c3-8b2a-5dc22e965da0", "order_id": "larkspur-order-1", "error_type": "ValueError", "code": "independent_gate_failed_after_repair_budget"}
+{"at": "2026-12-19T16:35:41.934328+00:00", "run_id": "01a28f27-c41a-745d-ac47-df270d18a18c", "order_id": "larkspur-order-1", "error_type": "ValidationError", "code": "discovery_plan:correction_limit:discovery_plan:questions:maxItems"}
+{"at": "2026-12-20T17:21:50.052683+00:00", "run_id": "01a29478-4f21-7173-8ddd-649f809242c0", "order_id": "larkspur-order-1", "error_type": "ValidationError", "code": "examiner_correction_limit:examiner_contract:case_has_no_observable_assertions:T3"}

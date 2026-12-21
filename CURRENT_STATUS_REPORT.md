@@ -1,3 +1,5 @@
+> Later local preparation supersedes resolved setup/retry blockers below: see [LOCAL_PREPARATION_COMPLETE.md](LOCAL_PREPARATION_COMPLETE.md). Original results and limitations remain historical evidence.
+
 > LATEST LOCAL CHECKPOINT: Read LOCAL_READY.md first. The initial generated app and generated change have now passed local checks; 104 regression tests passed. The account is not connected by a running worker. Sim Hours actions require explicit user permission. Earlier paused/failure-only status below is historical.
 
 # Project status report ? work paused

@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-19T10:30:11.370194+00:00",
+  "results": [
+    {
+      "requested_model": "qwen/qwen3-coder-next",
+      "scope": "Tiny synthetic code-generation smoke; no client app or Sim Hours",
+      "passed": true,
+      "seconds": 5.81,
+      "requested_model_verified": true
+    },
+    {
+      "requested_model": "deepseek/deepseek-v3.2",
+      "scope": "Tiny synthetic code-generation smoke; no client app or Sim Hours",
+      "passed": false,
+      "error_type": "SyntaxError",
+      "error": "invalid syntax (<unknown>, line 1)",
+      "seconds": 4.62,
+      "requested_model_verified": true
+    },
+    {
+      "requested_model": "gemini-3.5-flash-lite",
+      "scope": "Free-tier JSON connection check only",
+      "passed": true
+    }
+  ],
+  "ledger": [
+    {
+      "at": "2026-12-19T10:29:59.225451+00:00",
+      "run_id": "local-provider-smoke-20261219T102953Z",
+      "order_id": "primary",
+      "product_id": "synthetic-connection-check",
+      "stage": "builder",
+      "elapsed_ms": 5782,
+      "outcome": "ok",
+      "harness": "json-code-generator",
+      "model": "qwen/qwen3-coder-next",
+      "provider": "openrouter",
+      "requested_model": "qwen/qwen3-coder-next",
+      "backup": false,
+      "fallback_reason": null,
+      "usage": {
+        "input_tokens": 64,
+        "output_tokens": 25,
+        "cached_tokens": 0
+      },
+      "cost_usd": 2.768e-05,
+      "cost_basis": "OpenRouter reported usage.cost",
+      "reserved_usd": 0.00404712,
+      "prompt_sha256": "2060d3f8d144e2c5f1c71bb0baef0c36c01dc8a418a39d3992bfa0b364134628",
+      "response_sha256": "d8cd751ca16215df2e0eba724d6d8219c89023ad3068a8371d17494043c1ef3c",
+      "error_type": null,
+      "request_attempts": 1
+    },
+    {
+      "at": "2026-12-19T10:30:03.861567+00:00",
+      "run_id": "local-provider-smoke-20261219T102953Z",
+      "order_id": "backup",
+      "product_id": "synthetic-connection-check",
+      "stage": "builder",
+      "elapsed_ms": 4625,
+      "outcome": "ok",
+      "harness": "json-code-generator",
+      "model": "deepseek/deepseek-v3.2",
+      "provider": "openrouter",
+      "requested_model": "deepseek/deepseek-v3.2",
+      "backup": false,
+      "fallback_reason": null,
+      "usage": {
+        "input_tokens": 56,
+        "output_tokens": 10,
+        "cached_tokens": 0
+      },
+      "cost_usd": 1.836e-05,
+      "cost_basis": "OpenRouter reported usage.cost",
+      "reserved_usd": 0.00404712,
+      "prompt_sha256": "2060d3f8d144e2c5f1c71bb0baef0c36c01dc8a418a39d3992bfa0b364134628",
+      "response_sha256": "9c28d1224cd5aa3370b4725c4a47bdd0dc90bbca1852c457cebb7dbe8c4a1650",
+      "error_type": null,
+      "request_attempts": 1
+    },
+    {
+      "at": "2026-12-19T10:30:11.324905+00:00",
+      "run_id": "local-provider-smoke-20261219T102953Z",
+      "order_id": "examiner",
+      "product_id": "synthetic-connection-check",
+      "stage": "examiner",
+      "elapsed_ms": 7437,
+      "outcome": "ok",
+      "harness": "json-code-generator",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "usage": {
+        "input_tokens": 15,
+        "output_tokens": 9,
+        "reasoning_tokens": 0,
+        "cached_tokens": 0
+      },
+      "cost_usd": 0.0,
+      "cost_basis": "configured verified free route",
+      "prompt_sha256": "3d5aa4d44739d2118f89b903228965c5cef2f3536e23e30a26154390834df26e",
+      "response_sha256": "3181eb4b40af7b47c9c016bfca977dcf47bdf8427049e0d5de6cf5dc6dd392ce",
+      "error_type": null,
+      "finish_reason": "STOP",
+      "request_attempts": 1
+    }
+  ],
+  "shared_paid_budget": {
+    "committed_usd": "0.000046040",
+    "reported_usd": "0.00004604",
+    "attempts": 2
+  },
+  "scope": "Authorized provider smoke only. No Relay connection, Sim Hours action or GitHub mutation."
+}

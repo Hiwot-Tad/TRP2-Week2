@@ -1,0 +1,6 @@
+{
+  "reproduced": true,
+  "cached_result_existed": true,
+  "reply_worker_submitted": 0,
+  "scope": "Offline deterministic recreation of duplicate arriving after result is cached but before original worker clears active. No services or live Relay."
+}

@@ -1,0 +1,87 @@
+{"check": "describe_contract_v1", "passed": true, "detail": ""}
+{"check": "order_accepted_within_10_seconds", "passed": true, "detail": ""}
+{"check": "duplicate_order_same_acceptance", "passed": true, "detail": ""}
+{"check": "discovery_gate_and_initial_release_complete", "passed": true, "detail": "Healthy checked release is live"}
+{"check": "release_callback_product_matches", "passed": true, "detail": ""}
+{"check": "order_status_release_is_string", "passed": true, "detail": ""}
+{"check": "delivery_served_by_initial_version", "passed": true, "detail": ""}
+{
+  "passed": false,
+  "error_type": "TimeoutError",
+  "error": "offline delivery unanswered",
+  "checks": [
+    {
+      "check": "describe_contract_v1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "order_accepted_within_10_seconds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_order_same_acceptance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "discovery_gate_and_initial_release_complete",
+      "passed": true,
+      "detail": "Healthy checked release is live"
+    },
+    {
+      "check": "release_callback_product_matches",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "order_status_release_is_string",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "delivery_served_by_initial_version",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed_checks": 7,
+  "total_checks": 7,
+  "network_attempts": 0,
+  "working_artifacts": "C:\\Users\\Hp\\TRP2-Week2\\.state\\platform-simulator\\1797673492",
+  "observed_effects": [
+    {
+      "run": "offline-office-1797673492",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "FIRST",
+        "text": "Recorded",
+        "idempotency_key": "fx-1bcff65efa23607c5323ff7b65b1cfbcb81ef4d4eee84ef1"
+      }
+    },
+    {
+      "run": "offline-office-1797673492",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "FIRST",
+        "status": "solved",
+        "idempotency_key": "fx-d44395e5398dad12a5ec8de28ec1deef865fe72807eec12b"
+      }
+    }
+  ],
+  "release_callbacks": [
+    {
+      "order_id": "new-office",
+      "release": {
+        "product_id": "halden-e19791ea68f0",
+        "version": "1.0.0",
+        "commit_sha": "211539433fb882a0f2e6f232226e084097a4c347"
+      }
+    }
+  ],
+  "fixtures": "tests/fixtures/offline_platform",
+  "scope": "Offline platform/Relay simulation with replayed prior model outputs. Financial workflow is a hand-authored fixture. No Sim Hours/provider access; not an official contract result or grade."
+}

@@ -1,5 +1,6 @@
 """Factory v1 Relay worker for Wednesday. Scoped credentials never enter evidence."""
 import json,sys,time,threading,concurrent.futures,queue,subprocess,shutil
+import requests
 from pathlib import Path
 from datetime import datetime,timezone
 from harness.mcp_client import MCP,unwrap
@@ -10,11 +11,74 @@ ROOT=Path(__file__).resolve().parents[1]
 class Relay:
  def __init__(self,registration):
   self.config=json.loads(Path(registration).read_text(encoding='utf-8-sig'));self.store=Store(ROOT/'.state/state.sqlite3');self.pool=concurrent.futures.ThreadPoolExecutor(max_workers=12);self.active=set();self.lock=threading.RLock();self.reply_clients=queue.Queue();self.apps={};self.business_locks={}
- def client(self):
-  c=MCP(self.config['connect']['mcp_url'],self.config['relay_key']);c.initialize();return c
+ def client(self,timeout=40):
+  c=MCP(self.config['connect']['mcp_url'],self.config['relay_key'],timeout=timeout)
+  try:c.initialize()
+  except Exception:
+   c.session.close();raise
+  return c
+ def connection_error(self,exc):
+  status=getattr(getattr(exc,'response',None),'status_code',None)
+  info={'error_type':type(exc).__name__,'http_status':status}
+  if isinstance(exc,requests.exceptions.SSLError):
+   # Classify only known markers. Never log URLs, headers or raw errors.
+   text=str(exc).upper()
+   info['tls_reason']=next((marker for marker in ('CERTIFICATE_VERIFY_FAILED','UNEXPECTED_EOF_WHILE_READING','EOF OCCURRED','TLSV1_ALERT_INTERNAL_ERROR','WRONG_VERSION_NUMBER') if marker in text),'unclassified_ssl_error')
+  if isinstance(exc,RuntimeError):
+   info['mcp_reason']='runtime_error'
+   if str(exc)=='MCP response ID missing':info['mcp_reason']='response_id_missing'
+   else:
+    try:
+     payload=json.loads(str(exc))
+     if isinstance(payload,dict):
+      error=payload.get('error',payload)
+      if isinstance(error,dict) and type(error.get('code')) is int:
+       info['mcp_reason']='json_rpc_error';info['rpc_code']=error['code']
+      elif payload.get('isError'):info['mcp_reason']='tool_error'
+      # Output only a known code, never the raw response/message.
+      allowed={'rate_limited','tool_not_allowed','unknown_tool','session_expired','session_not_found','invalid_session','unauthorized','forbidden','endpoint_disabled','not_initialized','invalid_params','internal_error'}
+      def known_code(value):
+       if isinstance(value,dict):
+        code=value.get('code')
+        if isinstance(code,str) and code in allowed:return code
+        for part in value.values():
+         found=known_code(part)
+         if found:return found
+       if isinstance(value,list):
+        for part in value:
+         found=known_code(part)
+         if found:return found
+       if isinstance(value,str) and value.lstrip().startswith('{'):
+        try:return known_code(json.loads(value))
+        except ValueError:pass
+       return None
+      code=known_code(payload)
+      if code:info['mcp_reason']=code
+    except (ValueError,RecursionError):pass
+  return info
+ def connect_with_retry(self,purpose):
+  # The worker waits through transient service outages; it does not retry
+  # business actions here. Delay is capped and Ctrl+C remains effective.
+  delay=1
+  while True:
+   try:return self.client()
+   except Exception as exc:
+    info=self.connection_error(exc)
+    retryable=isinstance(exc,(requests.ConnectionError,requests.Timeout)) or (
+     isinstance(exc,requests.HTTPError) and info['http_status'] in (408,429,500,502,503,504))
+    if not retryable:
+     self.log('connection_failed',{'purpose':purpose,**info});raise
+    self.log('connection_retry',{'purpose':purpose,**info,'retry_in_seconds':delay})
+    time.sleep(delay);delay=min(delay*2,10)
  def log(self,kind,record,folder='evidence',name='relay-events.jsonl'):
   directory=ROOT/folder;directory.mkdir(parents=True,exist_ok=True)
   with self.lock,(directory/name).open('a',encoding='utf-8') as f:f.write(json.dumps({'at':datetime.now(timezone.utc).isoformat(),'kind':kind,**record})+'\n')
+  if kind=='connected':print('Relay ready: inbox polling is starting. You may now request Check health.',flush=True)
+  elif kind=='starting':print('Relay connecting: wait for Relay ready before requesting health checks.',flush=True)
+  elif kind in ('connection_retry','connection_failed','poll_error'):
+   print('Relay connection status: '+str(record.get('error_type'))+' HTTP='+str(record.get('http_status'))+
+         ' TLS='+str(record.get('tls_reason','n/a'))+' MCP='+str(record.get('mcp_reason','n/a'))+
+         ' RPC='+str(record.get('rpc_code','n/a'))+' retry_seconds='+str(record.get('retry_in_seconds','n/a')),flush=True)
  def key(self,run_id,order_id):return str(run_id or 'contract')+':'+str(order_id)
  def order(self,run_id,order_id):
   key=self.key(run_id,order_id);record=self.store.get('orders',key)
@@ -128,17 +192,97 @@ class Relay:
   product=products[0];result=self.app(run_id,product['product_id']).handle({'kind':event_type,'payload':payload,'virtual_now':payload.get('virtual_now')},product['version'])
   if result.get('status')=='deferred':raise ValueError('webhook_pending')
   self.store.first('webhook_events',key,result);self.log('webhook',{'run_id':run_id,'event_type':event_type,'event_id':event_id,'payload':payload,'result':result});return {}
- def send_reply(self,client,mid,output):
-  # A failed response transport is not a failed business operation. Resend the
-  # identical saved result; never replace it with a processing_failed answer.
-  for attempt in range(3):
+ def _reply_deadline(self,item=None,deadline_epoch=None):
+  if deadline_epoch is not None:return float(deadline_epoch)
+  if not isinstance(item,dict):return None
+  value=item.get('deadline_ms')
+  if isinstance(value,(int,float)) and value>1000000000000:return value/1000
+  value=item.get('deadline')
+  if isinstance(value,str):
+   try:return datetime.fromisoformat(value.replace('Z','+00:00')).timestamp()
+   except ValueError:return None
+  return None
+ def _refresh_reply_client(self,client,remaining):
+  session=getattr(client,'session',None)
+  if session is None or not hasattr(client,'initialize'):return client
+  headers=dict(session.headers)
+  headers.pop('Mcp-Session-Id',None)
+  try:session.close()
+  except Exception:pass
+  client.session=requests.Session();client.session.headers.update(headers)
+  client.timeout=max(0.25,min(3.0,remaining))
+  client.initialize()
+  return client
+ def send_reply(self,client,mid,output=None,item=None,error=None,deadline_epoch=None):
+  # Save the exact response before sending. Retries and restarts resend it; they
+  # never rerun the business operation that produced it.
+  body={'error':error} if error is not None else {'output':output}
+  deadline=self._reply_deadline(item,deadline_epoch)
+  saved=self.store.get('relay_reply_outbox',mid)
+  if saved is not None:
+   if saved.get('body')!=body:
+    self.log('reply_conflict',{'message_id':mid});return False
+   if saved.get('status') in ('expired','unknown'):return False
+   if deadline is None:deadline=saved.get('deadline_epoch')
+  else:
+   saved={'body':body,'deadline_epoch':deadline,'attempts':0,'status':'pending'}
+   self.store.put('relay_reply_outbox',mid,saved)
+  delays=(0.25,0.5,1.0,2.0)
+  for attempt,delay in enumerate(delays):
+   remaining=(deadline-time.time()) if deadline is not None else 5.0
+   if remaining<=0:
+    saved.update(status='expired');self.store.put('relay_reply_outbox',mid,saved)
+    self.log('reply_expired',{'message_id':mid,'attempts':saved.get('attempts',0)});return False
+   original_timeout=getattr(client,'timeout',40)
+   if hasattr(client,'timeout'):client.timeout=max(0.25,min(float(original_timeout),3.0,remaining))
    try:
-    result=unwrap(client.call('endpoint_reply',{'message_id':mid,'output':output}))
-    self.log('reply',{'message_id':mid,'result':result});return True
+    result=unwrap(client.call('endpoint_reply',{'message_id':mid,**body}))
+    status=result.get('status') if isinstance(result,dict) else None
+    if status in ('accepted','duplicate'):
+     saved.update(status=status);self.store.put('relay_reply_outbox',mid,saved)
+     self.log('reply',{'message_id':mid,'status':status,'attempts':saved.get('attempts',0)});return True
+    if status in ('expired','unknown'):
+     saved.update(status=status);self.store.put('relay_reply_outbox',mid,saved)
+     self.log('reply_'+status,{'message_id':mid,'attempts':saved.get('attempts',0)});return False
+    raise RuntimeError('endpoint_reply_unrecognized_status')
    except Exception as exc:
+    saved['attempts']=saved.get('attempts',0)+1;saved['status']='pending'
+    self.store.put('relay_reply_outbox',mid,saved)
     self.log('reply_retry',{'message_id':mid,'attempt':attempt,'error_type':type(exc).__name__})
-    if attempt<2:time.sleep(0.5*(attempt+1))
-  self.log('reply_unconfirmed',{'message_id':mid});return False
+    status=getattr(getattr(exc,'response',None),'status_code',None)
+    retryable=(isinstance(exc,(requests.ConnectionError,requests.Timeout)) or
+               status in (408,425,429,500,502,503,504) or
+               isinstance(exc,RuntimeError) and str(exc)=='MCP response ID missing')
+    if not retryable:
+     saved.update(status='failed',error_type=type(exc).__name__);self.store.put('relay_reply_outbox',mid,saved)
+     self.log('reply_failed',{'message_id':mid,'error_type':type(exc).__name__});return False
+    if attempt+1>=len(delays):break
+    remaining=(deadline-time.time()) if deadline is not None else delay+1
+    if remaining<=delay:break
+    time.sleep(delay)
+    remaining=(deadline-time.time()) if deadline is not None else 3.0
+    if remaining<=0:break
+    try:client=self._refresh_reply_client(client,remaining)
+    except Exception as reconnect_exc:
+     self.log('reply_reconnect_retry',{'message_id':mid,'attempt':attempt,'error_type':type(reconnect_exc).__name__})
+  if deadline is not None and time.time()>=deadline:
+   saved['status']='expired';self.store.put('relay_reply_outbox',mid,saved)
+   self.log('reply_expired',{'message_id':mid,'attempts':saved.get('attempts',0)})
+  else:self.log('reply_unconfirmed',{'message_id':mid,'attempts':saved.get('attempts',0)})
+  return False
+ def retry_saved_reply(self,mid):
+  saved=self.store.get('relay_reply_outbox',mid)
+  if not saved or saved.get('status')!='pending':return
+  with self.lock:
+   if mid in self.active:return
+   self.active.add(mid)
+  client=self.reply_clients.get()
+  try:
+   body=saved.get('body',{})
+   self.send_reply(client,mid,output=body.get('output'),error=body.get('error'),deadline_epoch=saved.get('deadline_epoch'))
+  finally:
+   self.reply_clients.put(client)
+   with self.lock:self.active.discard(mid)
  def handle(self,item):
   mid=item['message_id'];client=self.reply_clients.get()
   try:
@@ -151,25 +295,29 @@ class Relay:
     elif kind=='webhook':cache=self.webhook(item)
     else:raise ValueError('unsupported_kind')
     cache=self.store.first('messages',mid,cache)
-   self.send_reply(client,mid,cache)
+   self.send_reply(client,mid,output=cache,item=item)
   except Exception as exc:
    self.log('error',{'message_id':mid,'error_type':type(exc).__name__,'message':str(exc)[:200] if isinstance(exc,ValueError) else 'Scoped-token details omitted.'})
-   try:client.call('endpoint_reply',{'message_id':mid,'error':{'code':'processing_failed','message':'Processing failed; safe retry uses the same action keys.'}})
-   except Exception:pass
+   self.send_reply(client,mid,error={'code':'processing_failed','message':'Processing failed; safe retry uses the same action keys.'},item=item)
   finally:
    self.reply_clients.put(client)
    with self.lock:self.active.discard(mid)
  def run(self):
-  client=self.client()
-  for _ in range(6):self.reply_clients.put(self.client())
+  self.log('starting',{})
+  try:
+   client=self.connect_with_retry('startup_poll')
+   for _ in range(getattr(self,'reply_client_count',6)):self.reply_clients.put(self.connect_with_retry('startup_reply'))
+  except KeyboardInterrupt:return
   self.log('connected',{'agent_id':self.config['id']})
+  for mid,saved in self.store.all('relay_reply_outbox').items():
+   if saved.get('status')=='pending':self.pool.submit(self.retry_saved_reply,mid)
   for key,record in list(self.store.all('orders').items()):
-   if record.get('run_id') and record.get('state') in ['queued','discovering']:
+   if getattr(self,'resume_unfinished_orders',True) and record.get('run_id') and record.get('state') in ['queued','discovering']:
     scoped=self.key(record['run_id'],record['args']['order_id'])
     if scoped!=key:self.store.first('orders',scoped,record)
   seen=set()
   for key,record in self.store.all('orders').items():
-   if ':' in key and record.get('run_id') and record.get('state') in ['queued','discovering'] and key not in seen:seen.add(key);self.pool.submit(self.build,key)
+   if getattr(self,'resume_unfinished_orders',True) and ':' in key and record.get('run_id') and record.get('state') in ['queued','discovering'] and key not in seen:seen.add(key);self.pool.submit(self.build,key)
   while True:
    try:
     result=unwrap(client.call('endpoint_inbox_next',{'wait_s':20}));item=result.get('item')
@@ -177,9 +325,16 @@ class Relay:
     mid=item['message_id']
     client.call('endpoint_inbox_ack',{'message_id':mid})
     with self.lock:
-     if mid in self.active:continue
+     # A retry may arrive after the first worker saved/sent its reply but
+     # before it cleared active. Resend the saved result in that case;
+     # only suppress a duplicate whose business operation is still pending.
+     if mid in self.active and self.store.get('messages',mid) is None:continue
      self.active.add(mid)
     self.pool.submit(self.handle,item)
    except KeyboardInterrupt:break
-   except Exception as exc:self.log('poll_error',{'error_type':type(exc).__name__});time.sleep(2);client=self.client()
+   except Exception as exc:
+    self.log('poll_error',self.connection_error(exc))
+    time.sleep(1)
+    try:client=self.connect_with_retry('poll_reconnect')
+    except KeyboardInterrupt:break
 if __name__=='__main__':Relay(sys.argv[1]).run()

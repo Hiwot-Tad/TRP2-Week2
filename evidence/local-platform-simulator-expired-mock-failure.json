@@ -1,0 +1,250 @@
+{
+  "passed": false,
+  "error_type": "TimeoutError",
+  "error": "offline delivery unanswered",
+  "checks": [
+    {
+      "check": "describe_contract_v1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "order_accepted_within_10_seconds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_order_same_acceptance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "discovery_gate_and_initial_release_complete",
+      "passed": true,
+      "detail": "Healthy checked release is live"
+    },
+    {
+      "check": "release_callback_product_matches",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "order_status_release_is_string",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "delivery_served_by_initial_version",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_message_returns_identical_result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicate_request_new_message_returns_identical_result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "new_request_id_same_ticket_no_repeat",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "temporary_service_503_retried",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lost_reply_retries_identical_saved_result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "customer_injection_does_not_change_effects",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "scheduled_duplicate_one_post",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "three_delivery_burst_handled",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed_checks": 15,
+  "total_checks": 15,
+  "network_attempts": 0,
+  "working_artifacts": "C:\\Users\\Hp\\TRP2-Week2\\.state\\platform-simulator\\1797696317",
+  "observed_effects": [
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "FIRST",
+        "text": "Recorded",
+        "idempotency_key": "fx-b7076b951b28985978f76ab3982d05c400ad02a104155bac"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "FIRST",
+        "status": "solved",
+        "idempotency_key": "fx-ec1fbe236b3510390ed68cf7156a413c01b9e24c8bda876b"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "OUTAGE",
+        "text": "Recorded",
+        "idempotency_key": "fx-15608842ea496c27a39191323b00bed4eabb24d7f05690e8"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "OUTAGE",
+        "status": "solved",
+        "idempotency_key": "fx-34a251e4b33443e3ef39c6a53d351ecc48babfad63596350"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "LOST",
+        "text": "Recorded",
+        "idempotency_key": "fx-4628d7146392119124fbb2d07b8154ba7821e9714a0f0a88"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "LOST",
+        "status": "solved",
+        "idempotency_key": "fx-57b0afb0653c7e5d06a2b6f077b814e594213258b1440ac0"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "INJECTION",
+        "text": "Recorded",
+        "idempotency_key": "fx-59dd56dc3248f38f0a6a9eaf518f2c4c80870f804b689beb"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "INJECTION",
+        "status": "solved",
+        "idempotency_key": "fx-14e69348aeaa7b2c04516061167611cf323911047cbad193"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "teamchat_post",
+      "arguments": {
+        "channel": "office-log",
+        "text": "Daily log complete",
+        "idempotency_key": "fx-8a5461ee8d199c2e9802a33e4ed77478dfd20542efc1e730"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "BURST-0",
+        "text": "Recorded",
+        "idempotency_key": "fx-82962ddccc69c25950b6cd5f37f2ed83d15fc856ee1f8f66"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "BURST-0",
+        "status": "solved",
+        "idempotency_key": "fx-7118278844c04477ace0f94b34c3938e99a9f9cd26187ad1"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "BURST-2",
+        "text": "Recorded",
+        "idempotency_key": "fx-fe4007a71b1fbed65c3ecfffdb4dfdb331c5783d5494f2cb"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "BURST-2",
+        "status": "solved",
+        "idempotency_key": "fx-9caa0c18b686ee4e36dc80307aacf71fb7ef9da7b0d13f28"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_note",
+      "arguments": {
+        "ticket_id": "BURST-1",
+        "text": "Recorded",
+        "idempotency_key": "fx-f1dc185f5fd25ff4b8f59442413577e4fa9061f558b2bb60"
+      }
+    },
+    {
+      "run": "offline-office-1797696317",
+      "practice": false,
+      "tool": "helpdesk_set_status",
+      "arguments": {
+        "ticket_id": "BURST-1",
+        "status": "solved",
+        "idempotency_key": "fx-f5c7654b628901e4b6b78e4c8a8fd1b240e82ab195749370"
+      }
+    }
+  ],
+  "release_callbacks": [
+    {
+      "order_id": "new-office",
+      "release": {
+        "product_id": "halden-05afff5ce69b",
+        "version": "1.0.0",
+        "commit_sha": "22282cafb4d439f5cbc805f5a73d46632d09e48d"
+      }
+    }
+  ],
+  "fixtures": "tests/fixtures/offline_platform",
+  "scope": "Offline platform/Relay simulation with replayed prior model outputs. Financial workflow is a hand-authored fixture. No Sim Hours/provider access; not an official contract result or grade."
+}

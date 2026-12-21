@@ -1,0 +1,34 @@
+{
+  "scope": "Offline regression tests after cached-retry fix and dedicated GitHub integration",
+  "results": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_relay.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_active_completed_retry_schedules_cached_reply (test_relay.ReplyTests.test_active_completed_retry_schedules_cached_reply) ... ok\ntest_active_empty_cached_result_is_also_replied (test_relay.ReplyTests.test_active_empty_cached_result_is_also_replied) ... ok\ntest_active_unfinished_retry_does_not_repeat_business_work (test_relay.ReplyTests.test_active_unfinished_retry_does_not_repeat_business_work) ... ok\ntest_retry_keeps_successful_output (test_relay.ReplyTests.test_retry_keeps_successful_output) ... ok\ntest_unconfirmed_result_is_replayed_without_reexecution (test_relay.ReplyTests.test_unconfirmed_result_is_replayed_without_reexecution) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.245s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "output": "...........................................................................................................................................................................\n----------------------------------------------------------------------\nRan 171 tests in 13.400s\n\nOK\n"
+    }
+  ]
+}

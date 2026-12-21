@@ -131,7 +131,7 @@ class ReplayedModels:
 
 class Wire:
     def __init__(self):
-        self.inbox=queue.Queue();self.acks=set();self.replies={};self.reply_attempts={}
+        self.inbox=queue.Queue();self.acks=set();self.replies={};self.reply_attempts={};self.expired=set()
         self.condition=threading.Condition();self.stop=threading.Event();self.lose_once=set()
     def client(self):
         wire=self
@@ -161,10 +161,14 @@ class Wire:
         if body is not None:item["body"]=body;item["webhook_id"]=body.get("webhook_id",mid)
         with self.condition:
             before=len(self.reply_attempts.get(mid,[]));self.inbox.put(item)
-            if not self.condition.wait_for(lambda:len(self.reply_attempts.get(mid,[]))>before,timeout=65):
+            if not self.condition.wait_for(lambda:len(self.reply_attempts.get(mid,[]))>before or mid in self.expired,timeout=65):
                 raise TimeoutError("offline delivery unanswered")
+            if mid in self.expired and len(self.reply_attempts.get(mid,[]))<=before:
+                return {"error":{"code":"expired"}},mid
             reply=copy.deepcopy(self.replies[mid])
         return reply,mid
+    def mark_expired(self,mid):
+        with self.condition:self.expired.add(mid);self.condition.notify_all()
 
 wire=Wire()
 config=json.loads((PROJECT/"factory.example.json").read_text())
@@ -179,7 +183,10 @@ factory.active=set();factory.lock=threading.RLock();factory.reply_clients=queue.
 factory.factory_config=config;factory.records=records;factory.models=ReplayedModels()
 factory.pipeline=Pipeline(TESTROOT,config,factory.models,records,factory.store)
 factory.build_locks={};factory.delivery_clock=threading.local();factory.client=wire.client
-factory.log=lambda kind,record,folder="evidence",name="relay-events.jsonl":records.append(folder,name,{"kind":kind,**record})
+def simulator_log(kind,record,folder="evidence",name="relay-events.jsonl"):
+    records.append(folder,name,{"kind":kind,**record})
+    if kind=="reply_expired":wire.mark_expired(record["message_id"])
+factory.log=simulator_log
 world={"mcp_url":"https://offline-simulator.invalid/run","factory_token":"offline-factory-placeholder",
        "app_token":"offline-app-placeholder"}
 order={"order_id":"new-office","run_id":RUN,"kind":"new_product","client_name":"Invented office client",
@@ -242,8 +249,10 @@ try:
     check("three_delivery_burst_handled",all(r.get("output",{}).get("status")=="handled" for r in outputs))
     expired,_=wire.send("deliver",event(product,"EXPIRED","expired"),expiry=int((time.time()-1)*1000))
     check("expired_new_delivery_has_no_side_effect",bool(expired.get("error")) and platform.count("helpdesk_note","EXPIRED")==0)
+    effects_before_expired_duplicate=platform.count("helpdesk_note","FIRST")
     cached,_=wire.send("deliver",event(product,"FIRST","request-first"),expiry=int((time.time()-1)*1000))
-    check("expired_duplicate_still_returns_first_result",cached.get("output")==first.get("output"))
+    check("expired_duplicate_has_no_repeat_side_effect",cached.get("error",{}).get("code")=="expired" and
+          platform.count("helpdesk_note","FIRST")==effects_before_expired_duplicate)
     platform.changed=True
     change={**order,"order_id":"change-office","kind":"change","product_id":product,"request_text":CHANGED}
     response,_=wire.send("submit_order",change)

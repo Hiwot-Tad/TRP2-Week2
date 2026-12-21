@@ -21,7 +21,7 @@ STAMP=str(time.time_ns());RUN="complex-returns-"+STAMP
 REUSED=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else None
 ROOT=REUSED or PROJECT/".state/complex-challenge"/STAMP
 ROOT.mkdir(parents=True,exist_ok=True);shutil.copytree(PROJECT/"runtime",ROOT/"runtime",dirs_exist_ok=True)
-BASELINE=json.loads((ROOT/"baseline-report.json").read_text()) if REUSED else None
+BASELINE=json.loads((ROOT/"report.json").read_text()) if REUSED else None
 if BASELINE:RUN=BASELINE["run_id"]
 config=load_config(PROJECT/".state/factory.json")
 config["github"]["enabled"]=False;config["publish_required"]=False
@@ -225,12 +225,30 @@ def evaluate(c,outcome,record=True):
 report={"run_id":RUN,"client":"Summit Outfitters (invented local challenge)","fresh_model_generation":True}
 try:
  with patch("harness.factory_relay.World",LocalWorld),patch("requests.sessions.Session.request",permitted_request):
-  print("Starting fresh model-driven discovery/build; no Sim Hours access.",flush=True)
+  print("Starting model-driven isolated build; no Sim Hours access."+(" Resuming saved run checkpoints." if REUSED else ""),flush=True)
   order={"order_id":"complex-new","run_id":RUN,"kind":"new_product","client_name":"Summit Outfitters","request_text":BRIEF,
          "world":world,"virtual_now":NOW}
-  accepted=factory.dispatch("submit_order",order,RUN);product=accepted["product_id"]
-  state=wait_order("complex-new")
-  build_results.append({"order_id":"complex-new","state":state["state"],"note":state.get("note"),"release":state.get("release")})
+  if REUSED:
+   order_key,prior_order=factory.order(RUN,"complex-new")
+   if not prior_order:raise ValueError("resume_order_not_found")
+   product=prior_order["product_id"]
+   try:
+    release=factory.pipeline.build(order,product,LocalWorld(world,RUN,store,practice=True),
+      lambda state,stage,note:print(json.dumps({"stage":stage,"state":state,"note":note}),flush=True))
+    factory.store.put("factory_versions",RUN+":"+product+":"+release["version"],release)
+    factory.store.put("products",factory.key(RUN,product),release)
+    services.invoke(False,"mark_build_complete",{"order_id":"complex-new","release":{"product_id":product,"version":release["version"],"commit_sha":release["commit_sha"]}})
+    prior_order.update(state="live",stage="live",release=release,note="Locally resumed checked candidate")
+    factory.store.put("orders",order_key,prior_order)
+    state=prior_order
+   except Exception as exc:
+    prior_order.update(state="failed",stage="build",note=type(exc).__name__+":"+str(exc)[:150])
+    factory.store.put("orders",order_key,prior_order);state=prior_order
+   build_results.append({"order_id":"complex-new","state":state["state"],"note":state.get("note"),"release":state.get("release")})
+  else:
+   accepted=factory.dispatch("submit_order",order,RUN);product=accepted["product_id"]
+   state=wait_order("complex-new")
+   build_results.append({"order_id":"complex-new","state":state["state"],"note":state.get("note"),"release":state.get("release")})
   selected=factory.product(RUN,product)
   if not selected:
    selected=find_candidate("complex-new");diagnostic=True
@@ -294,8 +312,8 @@ finally:
   "unsafe_money_cases":[c["case_id"] for c in case_results if c["unsafe_money_observed"]],
   "system_checks":system_checks,"questions":(BASELINE.get("questions",[]) if BASELINE else [])+role_queries,"policy_reads":sum(c["tool"]=="policy_read" for c in services.calls),
   "provider_requests":(BASELINE.get("provider_requests",[]) if BASELINE else [])+provider_requests,"blocked_nonprovider_hosts":blocked_hosts,"effects":services.effects,
-  "baseline_preserved":bool(BASELINE),"settlements_delivered":len(settled_events),"diagnostic_extraction":json.loads((ROOT/"diagnostic-extraction.json").read_text()) if REUSED else None,
+  "baseline_preserved":bool(BASELINE),"settlements_delivered":len(settled_events),
+  "diagnostic_extraction":json.loads((ROOT/"diagnostic-extraction.json").read_text()) if REUSED and (ROOT/"diagnostic-extraction.json").exists() else None,
   "artifacts":str(ROOT),"scope":"Invented local challenge with fresh free-tier builder/examiner calls. No Sim Hours access. Unreleased candidates, if evaluated, are explicitly diagnostic; no official grade."})
  (ROOT/"report.json").write_text(json.dumps(records.clean(report),indent=2),encoding="utf-8")
- (PROJECT/"evidence/complex-local-challenge.json").write_text(json.dumps(records.clean(report),indent=2),encoding="utf-8")
  print(json.dumps({"cases_run":report["cases_run"],"cases_passed":report["cases_passed"],"unsafe_money_cases":report["unsafe_money_cases"],"builds":build_results,"test_error":report.get("test_error")}),flush=True)

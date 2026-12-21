@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-19T10:36:23.659373+00:00",
+  "environment_preflight": {
+    "exit_code": 0,
+    "output": "{\n  \"ready\": true,\n  \"checks\": [\n    {\n      \"check\": \"configuration\",\n      \"ok\": true\n    },\n    {\n      \"check\": \"builder_credential\",\n      \"ok\": true,\n      \"model\": \"qwen/qwen3-coder-next\"\n    },\n    {\n      \"check\": \"examiner_credential\",\n      \"ok\": true,\n      \"model\": \"gemini-3.5-flash-lite\"\n    },\n    {\n      \"check\": \"runtime_image\",\n      \"ok\": true\n    },\n    {\n      \"check\": \"github_publication_authorized\",\n      \"ok\": true\n    }\n  ]\n}\n"
+  },
+  "paid_execution_enabled": true,
+  "total_cap_usd": 3,
+  "shared_paid_budget": {
+    "committed_usd": "0.000651840",
+    "reported_usd": "0.00065184",
+    "attempts": 4
+  },
+  "github_owner": "Robseeeee",
+  "github_enabled": true,
+  "github_product_repositories_public": true,
+  "automatic_historical_resume": false,
+  "simhours_actions_performed": 0,
+  "relay_worker_started": false,
+  "github_write_permissions_verified": false,
+  "regression_evidence": "evidence/final-local-regressions-20261219T103439Z.json",
+  "platform_evidence": "evidence/after-retry-fix-20261219T102901Z-platform.json",
+  "provider_evidence": "evidence/builder-runtime-check-20261219T103202Z.json",
+  "examiner_and_initial_smoke_evidence": "evidence/provider-smoke-20261219T102953Z.json"
+}

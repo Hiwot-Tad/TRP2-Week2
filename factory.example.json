@@ -7,6 +7,12 @@
   "max_model_calls_per_order": 14,
   "max_build_attempts": 2,
   "model_timeout_seconds": 150,
+  "examiner_generation": {
+    "request_timeout_seconds": 120,
+    "total_deadline_seconds": 300,
+    "max_attempts": 2,
+    "retry_backoff_seconds": 2
+  },
   "model_min_interval_seconds": 8,
   "max_input_characters": 95000,
   "max_output_tokens": 10000,
