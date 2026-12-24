@@ -475,5 +475,3 @@ class ValidationTests(unittest.TestCase):
   self.assertEqual(len(list((self.root/".state/model-responses").glob("*.json"))),1)
 
 if __name__=="__main__":unittest.main()
-
-\n
